@@ -15,12 +15,12 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.io.InputStream;
+import java.util.Objects;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.Assert;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,10 +48,10 @@ public class QrCodeController implements AbstractResponseController {
 	@ApiResponse( responseCode = "200", description = "QR Code decoded successfully", content = @Content( mediaType = MediaType.APPLICATION_JSON_VALUE ) )
 	@PutMapping( value = "/decode", consumes = {MediaType.MULTIPART_FORM_DATA_VALUE}, produces = MediaType.APPLICATION_JSON_VALUE )
 	public ResponseEntity<ApiDataResponse<String>> decode(@ParameterObject @ModelAttribute FileInput input) {
-		Assert.notNull(input);
-		Assert.notNull(input.getFile());
+
+		Objects.requireNonNull(input);
+		Objects.requireNonNull(input.getFile(), "file must not be null");
 		MultipartFile file = input.getFile();
-		Assert.notNull(file);
 		try ( InputStream stream = file.getInputStream() ) {
 			return ok(() -> qrCodeDecoder.decode(stream));
 		} catch ( Exception e ) {
@@ -62,7 +62,8 @@ public class QrCodeController implements AbstractResponseController {
 	@ApiResponse( responseCode = "200", description = "OK", content = @Content( mediaType = "application/octet-stream", schema = @Schema( type = "string", format = "binary" ) ) )
 	@PostMapping( value = "/encode", produces = MediaType.APPLICATION_OCTET_STREAM_VALUE )
 	public ResponseEntity<byte[]> encode(@ParameterObject @ModelAttribute QrInput input) {
-		Assert.notNull(input);
+		Objects.requireNonNull(input);
+		Objects.requireNonNull(input.getText(), "Text must not be null");
 		byte[] qrCodeBytes = qrCodeEncoder.encode(input.getText(), input.getHeight(), input.getWidth());
 		ApiDownloadInput apiDownloadInput = ApiDownloadInput.builder().fileName("qr_code_" + UUID.randomUUID()).bytes(qrCodeBytes).ext("png").build();
 		return download(apiDownloadInput);

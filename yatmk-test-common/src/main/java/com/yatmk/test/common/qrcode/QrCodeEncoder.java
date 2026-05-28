@@ -10,7 +10,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-import org.springframework.util.Assert;
 
 
 @Component
@@ -24,7 +23,7 @@ public class QrCodeEncoder {
 	private static final int DEFAULT_WIDTH = 300;
 
 	public byte[] encode(String text, Integer height, Integer width) {
-		Assert.notNull(text, "text input must not be null");
+		Objects.requireNonNull(text, "text input must not be null");
 		try {
 			String utf8Input = new String(text.getBytes(StandardCharsets.UTF_8), StandardCharsets.UTF_8);
 			MultiFormatWriter multiFormatWriter = new MultiFormatWriter();
