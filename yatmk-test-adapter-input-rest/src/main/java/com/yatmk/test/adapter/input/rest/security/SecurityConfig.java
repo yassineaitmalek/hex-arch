@@ -1,9 +1,7 @@
-package com.yatmk.test.server.security;
-
+package com.yatmk.test.adapter.input.rest.security;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
-
 
 @Configuration
 @RequiredArgsConstructor

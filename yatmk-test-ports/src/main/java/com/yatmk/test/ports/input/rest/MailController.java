@@ -31,7 +31,7 @@ public interface MailController extends AbstractResponseController {
 	public ResponseEntity<Void> sendMail(@ParameterObject @ModelAttribute MailInput mailInput);
 
 	@Operation(summary = "Create a new mail Scheduled")
-	@io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = MediaType.MULTIPART_FORM_DATA_VALUE, schema = @Schema(implementation = MailInput.class)))
+
 	@ApiResponse(responseCode = "200", description = "Mail sent successfully", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
 	@PutMapping(value = "/scheduled", consumes = {
 			MediaType.MULTIPART_FORM_DATA_VALUE }, produces = MediaType.APPLICATION_JSON_VALUE)

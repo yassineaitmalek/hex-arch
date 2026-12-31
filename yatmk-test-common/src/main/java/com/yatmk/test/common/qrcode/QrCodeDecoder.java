@@ -1,6 +1,5 @@
 package com.yatmk.test.common.qrcode;
 
-
 import com.google.zxing.BinaryBitmap;
 import com.google.zxing.MultiFormatReader;
 import com.google.zxing.Result;
@@ -12,13 +11,12 @@ import javax.imageio.ImageIO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-
 @Component
 @RequiredArgsConstructor
 public class QrCodeDecoder {
 
 	public String decode(InputStream inputStream) {
-		try {
+		try (inputStream) {
 			BufferedImage image = ImageIO.read(inputStream);
 			BufferedImageLuminanceSource source = new BufferedImageLuminanceSource(image);
 			HybridBinarizer binarizer = new HybridBinarizer(source);
@@ -26,7 +24,7 @@ public class QrCodeDecoder {
 			MultiFormatReader multiFormatReader = new MultiFormatReader();
 			Result result = multiFormatReader.decode(bitmap);
 			return result.getText();
-		} catch ( Exception e ) {
+		} catch (Exception e) {
 			throw new RuntimeException("Failed to decode QR code", e);
 		}
 	}

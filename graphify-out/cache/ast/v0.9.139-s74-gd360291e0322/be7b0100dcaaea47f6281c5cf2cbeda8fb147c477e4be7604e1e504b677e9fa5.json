@@ -1,0 +1,1 @@
+{"nodes": [{"id": "pkg_com_yatmk_yatmk_test", "label": "com.yatmk:yatmk-test", "file_type": "code", "type": "package", "ecosystem": "maven", "source_file": "pom.xml", "source_location": "L1", "version": "1.0-SNAPSHOT"}], "edges": []}

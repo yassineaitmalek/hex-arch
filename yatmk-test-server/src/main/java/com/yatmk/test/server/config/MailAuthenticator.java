@@ -5,14 +5,17 @@ import javax.mail.PasswordAuthentication;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 
+import lombok.RequiredArgsConstructor;
+
 @Configuration
+@RequiredArgsConstructor
 public class MailAuthenticator extends Authenticator {
 
 	@Value("${spring.mail.username}")
-	private String userName;
+	private final String userName;
 
 	@Value("${spring.mail.password}")
-	private String password;
+	private final String password;
 
 	@Override
 	protected PasswordAuthentication getPasswordAuthentication() {

@@ -14,22 +14,22 @@ import org.springframework.context.annotation.Configuration;
 public class MailConf {
 
 	@Value("${spring.mail.username}")
-	private String userName;
+	private final String userName;
 
 	@Value("${spring.mail.password}")
-	private String password;
+	private final String password;
 
 	@Value("${spring.mail.host}")
-	private String host;
+	private final String host;
 
 	@Value("${spring.mail.port}")
-	private String port;
+	private final String port;
 
 	@Value("${spring.mail.properties.mail.smtp.auth}")
-	private String auth;
+	private final String auth;
 
 	@Value("${spring.mail.properties.mail.smtp.starttls.enable}")
-	private String enabled;
+	private final String enabled;
 
 	private final MailAuthenticator mailAuthenticator;
 
