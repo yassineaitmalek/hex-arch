@@ -9,15 +9,13 @@ import org.springframework.http.ResponseEntity;
 
 public interface AbstractResponseController {
 	public default <T> ResponseEntity<ApiDataResponse<T>> ok(Supplier<T> supplier) {
-		return ResponseEntity.status(HttpStatus.OK).body(
-				ApiDataResponse.<T>builder().data(supplier.get()).httpStatus(HttpStatus.OK.value())
-						.status(HttpStatus.OK.toString()).build());
+		return ResponseEntity.status(HttpStatus.OK).body(ApiDataResponse.<T>builder().data(supplier.get())
+				.httpStatus(HttpStatus.OK.value()).status(HttpStatus.OK.toString()).build());
 	}
 
 	public default <T> ResponseEntity<ApiDataResponse<T>> create(Supplier<T> supplier) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(
-				ApiDataResponse.<T>builder().data(supplier.get()).httpStatus(HttpStatus.CREATED.value())
-						.status(HttpStatus.CREATED.toString()).build());
+		return ResponseEntity.status(HttpStatus.CREATED).body(ApiDataResponse.<T>builder().data(supplier.get())
+				.httpStatus(HttpStatus.CREATED.value()).status(HttpStatus.CREATED.toString()).build());
 	}
 
 	public default ResponseEntity<Void> noContent(Runnable runnable) {
@@ -27,9 +25,8 @@ public interface AbstractResponseController {
 
 	public default <T> ResponseEntity<ApiDataResponse<T>> async(Runnable runnable, Supplier<T> supplier) {
 		runnable.run();
-		return ResponseEntity.status(HttpStatus.ACCEPTED).body(
-				ApiDataResponse.<T>builder().data(supplier.get()).httpStatus(HttpStatus.ACCEPTED.value())
-						.status(HttpStatus.ACCEPTED.toString()).build());
+		return ResponseEntity.status(HttpStatus.ACCEPTED).body(ApiDataResponse.<T>builder().data(supplier.get())
+				.httpStatus(HttpStatus.ACCEPTED.value()).status(HttpStatus.ACCEPTED.toString()).build());
 	}
 
 	public default ResponseEntity<byte[]> download(ApiDownloadInput apiDownloadInput) {
@@ -43,9 +40,8 @@ public interface AbstractResponseController {
 		return ResponseEntity.status(HttpStatus.PARTIAL_CONTENT)
 				.header("Content-Type", apiPartialInput.getContent() + "/" + apiPartialInput.getExt())
 				.header("Accept-Ranges", "bytes").header("Content-Length", String.valueOf(apiPartialInput.getLenght()))
-				.header(
-						"Content-Range", "bytes" + " " + apiPartialInput.getStart() + "-" + apiPartialInput.getEnd()
-								+ "/" + apiPartialInput.getSize())
+				.header("Content-Range", "bytes" + " " + apiPartialInput.getStart() + "-" + apiPartialInput.getEnd()
+						+ "/" + apiPartialInput.getSize())
 				.body(apiPartialInput.getBytes());
 	}
 

@@ -2,7 +2,8 @@ package com.yatmk.test.common.excel.components.writer;
 
 import java.util.Objects;
 import java.util.stream.IntStream;
-
+import lombok.Getter;
+import lombok.Setter;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.FillPatternType;
@@ -13,9 +14,6 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.VerticalAlignment;
 import org.apache.poi.ss.usermodel.Workbook;
-
-import lombok.Getter;
-import lombok.Setter;
 
 @Getter
 @Setter
@@ -148,9 +146,7 @@ public abstract class ComplexExcelWriter<T> implements ExcelSheetWriter {
 	}
 
 	public static <T> ComplexExcelWriter<T> empty(String newSheetName) {
-		return new ComplexExcelWriter<T>(
-				null,
-				newSheetName) {
+		return new ComplexExcelWriter<T>(null, newSheetName) {
 			@Override
 			public void write(T entity) {
 				// empty writer

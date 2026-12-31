@@ -1,6 +1,5 @@
 package com.yatmk.test.adapter.output.persistence.config;
 
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -23,15 +22,13 @@ import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-
 @Configuration
 @Slf4j
 @AllArgsConstructor
 @EnableTransactionManagement
-@EnableJpaAuditing( auditorAwareRef = "auditorUserAware" )
-@EnableJpaRepositories(
-        entityManagerFactoryRef = LocalDB.EMF, transactionManagerRef = LocalDB.TM, repositoryFactoryBeanClass = EnversRevisionRepositoryFactoryBean.class, basePackages = {LocalDB.BASE_REPO}
-)
+@EnableJpaAuditing(auditorAwareRef = "auditorUserAware")
+@EnableJpaRepositories(entityManagerFactoryRef = LocalDB.EMF, transactionManagerRef = LocalDB.TM, repositoryFactoryBeanClass = EnversRevisionRepositoryFactoryBean.class, basePackages = {
+		LocalDB.BASE_REPO})
 public class LocalDB {
 
 	private final Environment env;
@@ -57,27 +54,26 @@ public class LocalDB {
 	public static final String DS_CONF = DB + "." + "spring.datasource.configuration";
 
 	@Primary
-	@Bean( DSP )
-	@ConfigurationProperties( DSP_CONF )
+	@Bean(DSP)
+	@ConfigurationProperties(DSP_CONF)
 	public DataSourceProperties getDataSourceProperties() {
 		return new DataSourceProperties();
 	}
 
 	@Primary
-	@Bean( DS )
-	@ConfigurationProperties( DS_CONF )
-	public DataSource getDataSource(@Qualifier( DSP ) DataSourceProperties dataSourceProperties) {
+	@Bean(DS)
+	@ConfigurationProperties(DS_CONF)
+	public DataSource getDataSource(@Qualifier(DSP) DataSourceProperties dataSourceProperties) {
 		log.info("Loading DB {} DataSource", DB);
 		return dataSourceProperties.initializeDataSourceBuilder().build();
 	}
 
 	@Primary
-	@Bean( JPA )
+	@Bean(JPA)
 	public Map<String, String> getJpaProperties() {
 		Map<String, String> properties = new HashMap<>();
-		properties.put(
-		        "hibernate.hbm2ddl.auto", env.getProperty(String.format("%s.spring.jpa.hibernate.ddl-auto", DB))
-		);
+		properties.put("hibernate.hbm2ddl.auto",
+				env.getProperty(String.format("%s.spring.jpa.hibernate.ddl-auto", DB)));
 		properties.put("hibernate.show_sql", env.getProperty(String.format("%s.spring.jpa.show-sql", DB)));
 		properties.put("hibernate.dialect", env.getProperty(String.format("%s.spring.jpa.database-platform", DB)));
 		properties.put("hibernate.generate-ddl", env.getProperty(String.format("%s.spring.jpa.generate-ddl", DB)));
@@ -87,21 +83,21 @@ public class LocalDB {
 	}
 
 	@Primary
-	@Bean( EMF )
-	public LocalContainerEntityManagerFactoryBean getEntityManagerFactory(
-	                                                                      EntityManagerFactoryBuilder builder, @Qualifier( DS ) DataSource dataSource, @Qualifier( JPA ) Map<String, String> jpaProperties
-	) {
+	@Bean(EMF)
+	public LocalContainerEntityManagerFactoryBean getEntityManagerFactory(EntityManagerFactoryBuilder builder,
+			@Qualifier(DS) DataSource dataSource, @Qualifier(JPA) Map<String, String> jpaProperties) {
 		log.info("Loading DB {} EntityManger & JPA", DB);
 		return builder.dataSource(dataSource).properties(jpaProperties).packages(BASE_MODEL).build();
 	}
 
 	@Primary
-	@Bean( TM )
+	@Bean(TM)
 	public PlatformTransactionManager getTransactionManager(
-	                                                        @Qualifier( EMF ) LocalContainerEntityManagerFactoryBean entityManagerFactory
-	) {
+			@Qualifier(EMF) LocalContainerEntityManagerFactoryBean entityManagerFactory) {
 		log.info("Loading DB {} TransactionManager", DB);
-		return Optional.ofNullable(entityManagerFactory).map(LocalContainerEntityManagerFactoryBean::getObject).map(JpaTransactionManager::new).orElseThrow(() -> new RuntimeException("Error initilizing transaction manager"));
+		return Optional.ofNullable(entityManagerFactory).map(LocalContainerEntityManagerFactoryBean::getObject)
+				.map(JpaTransactionManager::new)
+				.orElseThrow(() -> new RuntimeException("Error initilizing transaction manager"));
 	}
 
 }

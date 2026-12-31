@@ -1,8 +1,6 @@
 package com.yatmk.test.adapter.input.rest.security;
 
-import java.security.Principal;
 import java.util.Objects;
-import java.util.Optional;
 import javax.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.keycloak.KeycloakPrincipal;
@@ -50,15 +48,13 @@ public class SecurityConfig extends KeycloakWebSecurityConfigurerAdapter {
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
 		super.configure(http);
-		http.cors(cors -> cors.disable())
-				.csrf(csrf -> csrf.disable())
+		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable())
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(authorizeRequests -> authorizeRequests
 						// Allow OPTIONS requests to be accessed without authentication
 						.antMatchers(HttpMethod.OPTIONS, "/").permitAll()
 						// Allow Swagger UI and API documentation to be accessed without authentication
-						.antMatchers("/api/doc/**").permitAll()
-						.antMatchers("/api/doc").permitAll()
+						.antMatchers("/api/doc/**").permitAll().antMatchers("/api/doc").permitAll()
 						// allow public endpoints to be accessed without authentication
 						.antMatchers("/api/public/**").permitAll()
 						// allow health check endpoint to be accessed without authentication

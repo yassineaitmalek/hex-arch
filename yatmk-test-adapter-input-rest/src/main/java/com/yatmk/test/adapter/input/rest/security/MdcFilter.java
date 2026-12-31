@@ -1,6 +1,5 @@
 package com.yatmk.test.adapter.input.rest.security;
 
-
 import java.io.IOException;
 import java.util.Objects;
 import java.util.UUID;
@@ -16,10 +15,9 @@ import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-
 @Slf4j
 @Component
-@Order( Ordered.HIGHEST_PRECEDENCE )
+@Order(Ordered.HIGHEST_PRECEDENCE)
 public class MdcFilter extends OncePerRequestFilter {
 
 	public static final String REQUEST_ID_HEADER = "X-Correlation-Id";
@@ -27,8 +25,8 @@ public class MdcFilter extends OncePerRequestFilter {
 	public static final String REQUEST_ID_MDC_KEY = "requestId";
 
 	@Override
-	protected void doFilterInternal(
-	                                @NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain) throws ServletException, IOException {
+	protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
+			@NonNull FilterChain filterChain) throws ServletException, IOException {
 
 		long startTime = System.currentTimeMillis();
 		String requestId = getRequestId(request);
@@ -52,7 +50,7 @@ public class MdcFilter extends OncePerRequestFilter {
 
 	private String getRequestId(HttpServletRequest request) {
 		String requestId = request.getHeader(REQUEST_ID_HEADER);
-		if ( Objects.isNull(requestId) || requestId.isBlank() ) {
+		if (Objects.isNull(requestId) || requestId.isBlank()) {
 			return UUID.randomUUID().toString();
 		}
 		return requestId;

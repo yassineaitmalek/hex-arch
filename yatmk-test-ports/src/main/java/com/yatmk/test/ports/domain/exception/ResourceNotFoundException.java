@@ -1,6 +1,5 @@
 package com.yatmk.test.ports.domain.exception;
 
-
 public class ResourceNotFoundException extends RuntimeException {
 
 	public ResourceNotFoundException(String message) {

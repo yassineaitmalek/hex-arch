@@ -1,6 +1,5 @@
 package com.yatmk.test.common.utility;
 
-
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -8,7 +7,6 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import lombok.experimental.UtilityClass;
-
 
 @UtilityClass
 public class DateUtility {

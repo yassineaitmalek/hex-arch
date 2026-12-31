@@ -6,7 +6,6 @@ import com.yatmk.test.ports.domain.exception.ResourceNotFoundException;
 import com.yatmk.test.ports.domain.exception.ServerSideException;
 import com.yatmk.test.ports.domain.exception.TooManyRequestsException;
 import com.yatmk.test.ports.domain.presentation.ApiExceptionResponse;
-
 import java.util.UUID;
 import javax.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
@@ -30,47 +29,47 @@ public class ApiExceptionHandler implements AbstractErrorController {
 		return internalException(e, request, id);
 	}
 
-	@ExceptionHandler(value = { ServerSideException.class })
+	@ExceptionHandler(value = {ServerSideException.class})
 	public ResponseEntity<ApiExceptionResponse> handleServerSideException(ServerSideException e, WebRequest request) {
 		String id = UUID.randomUUID().toString();
 		log.error(String.format(MESSAGE, id), e);
 		return internalException(e, request, id);
 	}
 
-	@ExceptionHandler(value = { ClientSideException.class })
+	@ExceptionHandler(value = {ClientSideException.class})
 	public ResponseEntity<ApiExceptionResponse> handleClientSideException(ClientSideException e, WebRequest request) {
 		String id = UUID.randomUUID().toString();
 		log.error(String.format(MESSAGE, id), e);
 		return badRequest(e, request, id);
 	}
 
-	@ExceptionHandler(value = { TooManyRequestsException.class })
-	public ResponseEntity<ApiExceptionResponse> handleTooManyRequestsException(
-			TooManyRequestsException e, WebRequest request) {
+	@ExceptionHandler(value = {TooManyRequestsException.class})
+	public ResponseEntity<ApiExceptionResponse> handleTooManyRequestsException(TooManyRequestsException e,
+			WebRequest request) {
 		String id = UUID.randomUUID().toString();
 		log.error(String.format(MESSAGE, id), e);
 		return tooManyRequests(e, request, id);
 	}
 
-	@ExceptionHandler(value = { ResourceNotFoundException.class })
-	public ResponseEntity<ApiExceptionResponse> handleResourceNotFoundException(
-			ResourceNotFoundException e, WebRequest request) {
+	@ExceptionHandler(value = {ResourceNotFoundException.class})
+	public ResponseEntity<ApiExceptionResponse> handleResourceNotFoundException(ResourceNotFoundException e,
+			WebRequest request) {
 		String id = UUID.randomUUID().toString();
 		log.error(String.format(MESSAGE, id));
 		return notFound(e, request, id);
 	}
 
 	@ExceptionHandler(ConstraintViolationException.class)
-	public ResponseEntity<ApiExceptionResponse> handleValidationExceptions(
-			ConstraintViolationException e, WebRequest request) {
+	public ResponseEntity<ApiExceptionResponse> handleValidationExceptions(ConstraintViolationException e,
+			WebRequest request) {
 		String id = UUID.randomUUID().toString();
 		log.error(String.format(MESSAGE, id));
 		return badRequest(e, request, id);
 	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)
-	public ResponseEntity<ApiExceptionResponse> handleValidationExceptions(
-			MethodArgumentNotValidException e, WebRequest request) {
+	public ResponseEntity<ApiExceptionResponse> handleValidationExceptions(MethodArgumentNotValidException e,
+			WebRequest request) {
 		String id = UUID.randomUUID().toString();
 		log.error(String.format(MESSAGE, id));
 		return badRequest(e, request, id);

@@ -1,10 +1,8 @@
 package com.yatmk.test.adapter.output.persistence.specification;
 
-
 import java.util.Optional;
 import java.util.function.Function;
 import org.springframework.data.jpa.domain.Specification;
-
 
 public interface AbstractSpecification {
 	public static String like(String element) {

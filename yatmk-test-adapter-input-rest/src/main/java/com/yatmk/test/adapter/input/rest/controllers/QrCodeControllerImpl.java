@@ -1,14 +1,5 @@
 package com.yatmk.test.adapter.input.rest.controllers;
 
-import java.io.InputStream;
-import java.util.Objects;
-import java.util.UUID;
-
-import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.multipart.MultipartFile;
-
 import com.yatmk.test.adapter.input.rest.config.AbstractResponseController;
 import com.yatmk.test.common.qrcode.QrCodeDecoder;
 import com.yatmk.test.common.qrcode.QrCodeEncoder;
@@ -18,8 +9,14 @@ import com.yatmk.test.ports.domain.exception.ServerSideException;
 import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.presentation.ApiDownloadInput;
 import com.yatmk.test.ports.input.rest.QrCodeController;
-
+import java.io.InputStream;
+import java.util.Objects;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 @Validated
 @RestController

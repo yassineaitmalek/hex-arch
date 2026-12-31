@@ -35,11 +35,8 @@ public class ExcelReaderService {
 	}
 
 	public int maxColumns(Sheet sheet) {
-		return IntStream.range(0, sheet.getPhysicalNumberOfRows())
-				.mapToObj(sheet::getRow).filter(Objects::nonNull)
-				.map(Row::getPhysicalNumberOfCells)
-				.filter(Objects::nonNull)
-				.max(Integer::compareTo)
+		return IntStream.range(0, sheet.getPhysicalNumberOfRows()).mapToObj(sheet::getRow).filter(Objects::nonNull)
+				.map(Row::getPhysicalNumberOfCells).filter(Objects::nonNull).max(Integer::compareTo)
 				.filter(Objects::nonNull).orElseGet(() -> 0);
 	}
 
@@ -58,28 +55,28 @@ public class ExcelReaderService {
 	public String numericOrDate(Cell cell) {
 		int isCellDateFormatted = DateUtil.isCellDateFormatted(cell) ? 1 : 0;
 		switch (isCellDateFormatted) {
-			case 1:
+			case 1 :
 				return DateUtility.getSimpleDateFormat_YYYY_MM_DD().format(cell.getDateCellValue());
-			case 0:
+			case 0 :
 				return CheckUtility.formatDoubleXls(cell.getNumericCellValue());
-			default:
+			default :
 				return null;
 		}
 	}
 
 	public String getCellValue(Cell cell) {
 		switch (cell.getCellType()) {
-			case NUMERIC:
+			case NUMERIC :
 				return numericOrDate(cell);
-			case STRING:
+			case STRING :
 				return CheckUtility.checkString(cell.getStringCellValue());
-			case BOOLEAN:
+			case BOOLEAN :
 				return String.valueOf(cell.getBooleanCellValue());
-			case FORMULA:
+			case FORMULA :
 				return String.valueOf(cell.getCellFormula());
-			case ERROR:
+			case ERROR :
 				return String.valueOf(cell.getErrorCellValue());
-			default:
+			default :
 				return null;
 		}
 	}

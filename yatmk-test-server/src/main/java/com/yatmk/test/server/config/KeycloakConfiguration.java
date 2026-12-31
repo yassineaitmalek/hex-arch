@@ -1,5 +1,6 @@
 package com.yatmk.test.server.config;
 
+import lombok.RequiredArgsConstructor;
 import org.keycloak.OAuth2Constants;
 import org.keycloak.adapters.KeycloakConfigResolver;
 import org.keycloak.adapters.springboot.KeycloakSpringBootConfigResolver;
@@ -9,39 +10,32 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import lombok.RequiredArgsConstructor;
-
 @Configuration
 @RequiredArgsConstructor
 public class KeycloakConfiguration {
 
-    @Value("${keycloak.credentials.secret}")
-    private final String secretKey;
+	@Value("${keycloak.credentials.secret}")
+	private final String secretKey;
 
-    @Value("${keycloak.resource}")
-    private final String clientId;
+	@Value("${keycloak.resource}")
+	private final String clientId;
 
-    @Value("${keycloak.auth-server-url}")
-    private final String authUrl;
+	@Value("${keycloak.auth-server-url}")
+	private final String authUrl;
 
-    @Value("${keycloak.realm}")
-    private final String realm;
+	@Value("${keycloak.realm}")
+	private final String realm;
 
-    @Bean
-    public Keycloak keycloak() {
+	@Bean
+	public Keycloak keycloak() {
 
-        return KeycloakBuilder.builder()
-                .realm(realm)
-                .clientId(clientId)
-                .clientSecret(secretKey)
-                .serverUrl(authUrl)
-                .grantType(OAuth2Constants.CLIENT_CREDENTIALS)
-                .build();
+		return KeycloakBuilder.builder().realm(realm).clientId(clientId).clientSecret(secretKey).serverUrl(authUrl)
+				.grantType(OAuth2Constants.CLIENT_CREDENTIALS).build();
 
-    }
+	}
 
-    @Bean
-    public KeycloakConfigResolver keycloakConfigResolver() {
-        return new KeycloakSpringBootConfigResolver();
-    }
+	@Bean
+	public KeycloakConfigResolver keycloakConfigResolver() {
+		return new KeycloakSpringBootConfigResolver();
+	}
 }

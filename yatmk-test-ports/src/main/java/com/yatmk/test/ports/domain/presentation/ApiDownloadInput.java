@@ -1,6 +1,5 @@
 package com.yatmk.test.ports.domain.presentation;
 
-
 import com.yatmk.test.ports.domain.exception.ServerSideException;
 import java.util.Optional;
 import lombok.AllArgsConstructor;
@@ -8,7 +7,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 
 @Getter
 @Setter
@@ -24,7 +22,8 @@ public class ApiDownloadInput {
 	private String ext;
 
 	public String getValidName() {
-		return Optional.ofNullable(fileName).map(String::trim).filter(e -> !e.isEmpty()).map(e -> e.concat(rightExt())).orElseThrow(() -> new ServerSideException("a name must be given to the file"));
+		return Optional.ofNullable(fileName).map(String::trim).filter(e -> !e.isEmpty()).map(e -> e.concat(rightExt()))
+				.orElseThrow(() -> new ServerSideException("a name must be given to the file"));
 	}
 
 	public String rightExt() {

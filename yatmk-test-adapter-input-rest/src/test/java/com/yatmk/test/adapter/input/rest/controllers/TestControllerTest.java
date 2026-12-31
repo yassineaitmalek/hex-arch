@@ -1,6 +1,5 @@
 package com.yatmk.test.adapter.input.rest.controllers;
 
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatmk.test.ports.domain.test.TestCreation;
 import com.yatmk.test.ports.domain.test.TestDTO;
@@ -29,11 +28,10 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
-
-@WebMvcTest( controllers = TestControllerImpl.class )
-@ContextConfiguration( classes = TestControllerImpl.class )
-@AutoConfigureMockMvc( addFilters = false )
-@ExtendWith( MockitoExtension.class )
+@WebMvcTest(controllers = TestControllerImpl.class)
+@ContextConfiguration(classes = TestControllerImpl.class)
+@AutoConfigureMockMvc(addFilters = false)
+@ExtendWith(MockitoExtension.class)
 public class TestControllerTest {
 
 	private static final String PATH = "/api/test";
@@ -77,11 +75,18 @@ public class TestControllerTest {
 
 		Mockito.when(testBusinessService.create(Mockito.any(TestCreation.class))).thenReturn(uiDTO);
 
-		MockHttpServletRequestBuilder request = MockMvcRequestBuilders.post(PATH).contentType(MediaType.APPLICATION_JSON_VALUE).content(objectMapper.writeValueAsString(inputDTO));
+		MockHttpServletRequestBuilder request = MockMvcRequestBuilders.post(PATH)
+				.contentType(MediaType.APPLICATION_JSON_VALUE).content(objectMapper.writeValueAsString(inputDTO));
 
 		ResultActions response = mockMvc.perform(request);
 
-		response.andExpect(MockMvcResultMatchers.status().isCreated()).andExpect(MockMvcResultMatchers.jsonPath("$.data.id", CoreMatchers.is(uiDTO.getId().intValue()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr1", CoreMatchers.is(uiDTO.getAttr1()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr2", CoreMatchers.is(uiDTO.getAttr2().intValue()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr3", CoreMatchers.is(uiDTO.getAttr3()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr4", CoreMatchers.is(uiDTO.getAttr4().doubleValue())));
+		response.andExpect(MockMvcResultMatchers.status().isCreated())
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.id", CoreMatchers.is(uiDTO.getId().intValue())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr1", CoreMatchers.is(uiDTO.getAttr1())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr2", CoreMatchers.is(uiDTO.getAttr2().intValue())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr3", CoreMatchers.is(uiDTO.getAttr3())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr4",
+						CoreMatchers.is(uiDTO.getAttr4().doubleValue())));
 	}
 
 	@Test
@@ -111,7 +116,13 @@ public class TestControllerTest {
 
 		ResultActions response = mockMvc.perform(request);
 
-		response.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.jsonPath("$.data.id", CoreMatchers.is(uiDTO.getId().intValue()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr1", CoreMatchers.is(uiDTO.getAttr1()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr2", CoreMatchers.is(uiDTO.getAttr2().intValue()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr3", CoreMatchers.is(uiDTO.getAttr3()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr4", CoreMatchers.is(uiDTO.getAttr4().doubleValue())));
+		response.andExpect(MockMvcResultMatchers.status().isOk())
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.id", CoreMatchers.is(uiDTO.getId().intValue())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr1", CoreMatchers.is(uiDTO.getAttr1())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr2", CoreMatchers.is(uiDTO.getAttr2().intValue())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr3", CoreMatchers.is(uiDTO.getAttr3())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr4",
+						CoreMatchers.is(uiDTO.getAttr4().doubleValue())));
 	}
 
 	@Test
@@ -122,7 +133,8 @@ public class TestControllerTest {
 
 		Long id = 1L;
 
-		Mockito.when(testBusinessService.update(Mockito.any(Long.class), Mockito.any(TestUpdate.class))).thenReturn(uiDTO);
+		Mockito.when(testBusinessService.update(Mockito.any(Long.class), Mockito.any(TestUpdate.class)))
+				.thenReturn(uiDTO);
 
 		Assertions.assertEquals(id, uiDTO.getId());
 		Assertions.assertEquals(inputDTO.getAttr1(), uiDTO.getAttr1());
@@ -130,11 +142,18 @@ public class TestControllerTest {
 		Assertions.assertNotEquals(inputDTO.getAttr3(), uiDTO.getAttr3());
 		Assertions.assertNotEquals(inputDTO.getAttr4(), uiDTO.getAttr4());
 
-		MockHttpServletRequestBuilder request = MockMvcRequestBuilders.patch(PATH_FRAGMENT, id).contentType(MediaType.APPLICATION_JSON_VALUE).content(objectMapper.writeValueAsString(inputDTO));
+		MockHttpServletRequestBuilder request = MockMvcRequestBuilders.patch(PATH_FRAGMENT, id)
+				.contentType(MediaType.APPLICATION_JSON_VALUE).content(objectMapper.writeValueAsString(inputDTO));
 
 		ResultActions response = mockMvc.perform(request);
 
-		response.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.jsonPath("$.data.id", CoreMatchers.is(uiDTO.getId().intValue()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr1", CoreMatchers.is(uiDTO.getAttr1()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr2", CoreMatchers.is(uiDTO.getAttr2().intValue()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr3", CoreMatchers.is(uiDTO.getAttr3()))).andExpect(MockMvcResultMatchers.jsonPath("$.data.attr4", CoreMatchers.is(uiDTO.getAttr4().doubleValue())));
+		response.andExpect(MockMvcResultMatchers.status().isOk())
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.id", CoreMatchers.is(uiDTO.getId().intValue())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr1", CoreMatchers.is(uiDTO.getAttr1())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr2", CoreMatchers.is(uiDTO.getAttr2().intValue())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr3", CoreMatchers.is(uiDTO.getAttr3())))
+				.andExpect(MockMvcResultMatchers.jsonPath("$.data.attr4",
+						CoreMatchers.is(uiDTO.getAttr4().doubleValue())));
 	}
 
 }

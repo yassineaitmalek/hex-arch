@@ -1,16 +1,5 @@
 package com.yatmk.test.adapter.input.rest.controllers;
 
-import java.io.InputStream;
-import java.util.Arrays;
-import java.util.stream.Collectors;
-import java.util.stream.LongStream;
-
-import org.springdoc.api.annotations.ParameterObject;
-import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.yatmk.test.adapter.input.rest.config.AbstractResponseController;
 import com.yatmk.test.common.excel.ExcelService;
 import com.yatmk.test.common.excel.ExcelType;
@@ -22,8 +11,16 @@ import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.presentation.ApiDownloadInput;
 import com.yatmk.test.ports.domain.test.TestDTO;
 import com.yatmk.test.ports.input.rest.ExcelController;
-
+import java.io.InputStream;
+import java.util.Arrays;
+import java.util.stream.Collectors;
+import java.util.stream.LongStream;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.api.annotations.ParameterObject;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RestController;
 
 @Validated
 @RestController
@@ -38,10 +35,7 @@ public class ExcelControllerImpl implements ExcelController, AbstractResponseCon
 	public ResponseEntity<byte[]> downloadSimpleXLSX() {
 		SimpleExcelWriter<TestDTO> writer = new SimpleExcelWriter<TestDTO>(
 				Arrays.asList("id", "str1", "str2", "str3", "str4"),
-				LongStream.range(1, 1000)
-						.mapToObj(TestDTO::new)
-						.collect(Collectors.toList()),
-				"TestModelSimple"
+				LongStream.range(1, 1000).mapToObj(TestDTO::new).collect(Collectors.toList()), "TestModelSimple"
 
 		) {
 			@Override
@@ -58,9 +52,8 @@ public class ExcelControllerImpl implements ExcelController, AbstractResponseCon
 
 		ExcelSheetExporter excelSheetExporter = excelService.exportWorkBook(ExcelType.XLSX, "TestModelSimple", writer);
 
-		return download(
-				ApiDownloadInput.builder().bytes(excelSheetExporter.getBytes())
-						.fileName(excelSheetExporter.getFileName()).ext(excelSheetExporter.getExt()).build());
+		return download(ApiDownloadInput.builder().bytes(excelSheetExporter.getBytes())
+				.fileName(excelSheetExporter.getFileName()).ext(excelSheetExporter.getExt()).build());
 	}
 
 	@Override

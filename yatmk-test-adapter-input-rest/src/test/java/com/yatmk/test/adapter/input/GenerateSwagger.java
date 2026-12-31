@@ -1,6 +1,5 @@
 package com.yatmk.test.adapter.input;
 
-
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -19,7 +18,6 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
-
 @SpringBootTest
 @AutoConfigureMockMvc
 @Disabled
@@ -33,12 +31,12 @@ public class GenerateSwagger {
 	public void generateSwagger() throws Exception {
 		MockMvc mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
 
-		MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders.get("/api/doc.yaml").accept(MediaType.APPLICATION_JSON);
-		mockMvc.perform(requestBuilder).andDo(
-		        result -> {
-			        FileUtils.writeStringToFile(
-			                new File(SWAGGER_JSON_FILE), result.getResponse().getContentAsString(), StandardCharsets.UTF_8);
-		        });
+		MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders.get("/api/doc.yaml")
+				.accept(MediaType.APPLICATION_JSON);
+		mockMvc.perform(requestBuilder).andDo(result -> {
+			FileUtils.writeStringToFile(new File(SWAGGER_JSON_FILE), result.getResponse().getContentAsString(),
+					StandardCharsets.UTF_8);
+		});
 		Assertions.assertTrue(Files.exists(Path.of(SWAGGER_JSON_FILE)));
 	}
 

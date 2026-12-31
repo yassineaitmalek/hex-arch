@@ -1,8 +1,6 @@
 package com.yatmk.test.adapter.output.persistence.config;
 
-
 import lombok.experimental.UtilityClass;
-
 
 @UtilityClass
 public class BasePackage {

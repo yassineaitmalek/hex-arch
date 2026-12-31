@@ -1,6 +1,5 @@
 package com.yatmk.test.adapter.events.services;
 
-
 import com.yatmk.test.ports.domain.events.SchedulerParams;
 import com.yatmk.test.ports.domain.exception.ServerSideException;
 import com.yatmk.test.ports.events.LocalScheduler;
@@ -25,7 +24,6 @@ import org.springframework.scheduling.quartz.QuartzJobBean;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-
 @Slf4j
 @Service
 @Validated
@@ -42,7 +40,7 @@ public class SchedulerService implements LocalScheduler {
 			JobDetail jobDetail = buildJobDetail(schedulerParams);
 			Trigger trigger = buildJobTrigger(jobDetail, schedulerParams);
 			return scheduler.scheduleJob(jobDetail, trigger);
-		} catch ( Exception e ) {
+		} catch (Exception e) {
 			throw new ServerSideException(e);
 		}
 	}
@@ -50,16 +48,16 @@ public class SchedulerService implements LocalScheduler {
 	@Override
 	public boolean unschedule(String group, String jobId) {
 		try {
-			if ( Objects.isNull(jobId) || Objects.isNull(group) ) {
+			if (Objects.isNull(jobId) || Objects.isNull(group)) {
 				return false;
 			}
 			TriggerKey triggerKey = TriggerKey.triggerKey(jobId, group);
 			Trigger trigger = scheduler.getTrigger(triggerKey);
-			if ( Objects.isNull(trigger) ) {
+			if (Objects.isNull(trigger)) {
 				return false;
 			}
 			return scheduler.unscheduleJob(triggerKey);
-		} catch ( Exception e ) {
+		} catch (Exception e) {
 			throw new ServerSideException(e);
 		}
 	}
@@ -67,16 +65,16 @@ public class SchedulerService implements LocalScheduler {
 	@Override
 	public <T> Date reschedule(SchedulerParams<T> schedulerParams) {
 		boolean unschedule = unschedule(schedulerParams.getGroup(), schedulerParams.getJobId());
-		if ( !unschedule ) {
+		if (!unschedule) {
 			throw new ServerSideException(
-			        "Unable to reschedule job. No existing job found with id: " + schedulerParams.getJobId()
-			);
+					"Unable to reschedule job. No existing job found with id: " + schedulerParams.getJobId());
 		}
 		return schedule(schedulerParams);
 	}
 
 	private Class<? extends Job> getJobClass(String jobName) {
-		return Optional.ofNullable(jobName).map(quartzJobs::get).map(QuartzJobBean::getClass).orElseThrow(() -> new ServerSideException("No job found with name: " + jobName));
+		return Optional.ofNullable(jobName).map(quartzJobs::get).map(QuartzJobBean::getClass)
+				.orElseThrow(() -> new ServerSideException("No job found with name: " + jobName));
 	}
 
 	private <T> JobDetail buildJobDetail(SchedulerParams<T> schedulerParams) {
@@ -84,12 +82,13 @@ public class SchedulerService implements LocalScheduler {
 		jobDataMap.put(schedulerParams.getMapKey(), schedulerParams.getObject());
 		Class<? extends Job> jobClass = getJobClass(schedulerParams.getJobName());
 
-		return JobBuilder.newJob(jobClass).withIdentity(schedulerParams.getJobId(), schedulerParams.getGroup()).withDescription(schedulerParams.getDescription()).usingJobData(jobDataMap).storeDurably().build();
+		return JobBuilder.newJob(jobClass).withIdentity(schedulerParams.getJobId(), schedulerParams.getGroup())
+				.withDescription(schedulerParams.getDescription()).usingJobData(jobDataMap).storeDurably().build();
 	}
 
 	private ScheduleBuilder<?> getSchedule(boolean isRecurrent, String cron) {
-		if ( isRecurrent ) {
-			if ( Objects.isNull(cron) || cron.isEmpty() ) {
+		if (isRecurrent) {
+			if (Objects.isNull(cron) || cron.isEmpty()) {
 				throw new ServerSideException("Cron expression must be provided for recurrent jobs");
 			}
 			return CronScheduleBuilder.cronSchedule(cron);
@@ -98,7 +97,11 @@ public class SchedulerService implements LocalScheduler {
 	}
 
 	private <T> Trigger buildJobTrigger(JobDetail jobDetail, SchedulerParams<T> schedulerParams) {
-		return TriggerBuilder.newTrigger().forJob(jobDetail).withIdentity(schedulerParams.getJobId(), schedulerParams.getGroup()).withDescription(schedulerParams.getDescription()).startAt(Date.from(schedulerParams.getStartAt().toInstant())).withSchedule(getSchedule(schedulerParams.isReccurent(), schedulerParams.getCron())).build();
+		return TriggerBuilder.newTrigger().forJob(jobDetail)
+				.withIdentity(schedulerParams.getJobId(), schedulerParams.getGroup())
+				.withDescription(schedulerParams.getDescription())
+				.startAt(Date.from(schedulerParams.getStartAt().toInstant()))
+				.withSchedule(getSchedule(schedulerParams.isReccurent(), schedulerParams.getCron())).build();
 	}
 
 }

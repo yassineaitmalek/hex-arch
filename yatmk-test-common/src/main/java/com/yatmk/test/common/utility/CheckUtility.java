@@ -1,6 +1,5 @@
 package com.yatmk.test.common.utility;
 
-
 import io.vavr.control.Try;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -10,7 +9,6 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.Optional;
 import lombok.experimental.UtilityClass;
-
 
 @UtilityClass
 public class CheckUtility {
@@ -44,7 +42,8 @@ public class CheckUtility {
 	}
 
 	public BigInteger checkBigInteger(String s) {
-		return Try.of(() -> checkString(s)).filter(Objects::nonNull).map(BigDecimal::new).map(BigDecimal::toBigInteger).getOrNull();
+		return Try.of(() -> checkString(s)).filter(Objects::nonNull).map(BigDecimal::new).map(BigDecimal::toBigInteger)
+				.getOrNull();
 	}
 
 	public LocalDate checkDate(String s) {

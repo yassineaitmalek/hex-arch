@@ -1,6 +1,5 @@
 package com.yatmk.test.server.config;
 
-
 import java.util.Properties;
 import javax.mail.Session;
 import lombok.RequiredArgsConstructor;
@@ -9,28 +8,27 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-
 @Slf4j
 @Configuration
 @RequiredArgsConstructor
 public class MailConf {
 
-	@Value( "${spring.mail.username}" )
+	@Value("${spring.mail.username}")
 	private final String userName;
 
-	@Value( "${spring.mail.password}" )
+	@Value("${spring.mail.password}")
 	private final String password;
 
-	@Value( "${spring.mail.host}" )
+	@Value("${spring.mail.host}")
 	private final String host;
 
-	@Value( "${spring.mail.port}" )
+	@Value("${spring.mail.port}")
 	private final String port;
 
-	@Value( "${spring.mail.properties.mail.smtp.auth}" )
+	@Value("${spring.mail.properties.mail.smtp.auth}")
 	private final String auth;
 
-	@Value( "${spring.mail.properties.mail.smtp.starttls.enable}" )
+	@Value("${spring.mail.properties.mail.smtp.starttls.enable}")
 	private final String enabled;
 
 	private final MailAuthenticator mailAuthenticator;

@@ -1,6 +1,5 @@
 package com.yatmk.test.common.excel;
 
-
 public class UnsupportedWorkbookException extends RuntimeException {
 
 	public UnsupportedWorkbookException(String message, Throwable cause) {

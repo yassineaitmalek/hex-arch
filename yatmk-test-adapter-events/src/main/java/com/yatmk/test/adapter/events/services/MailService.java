@@ -1,6 +1,5 @@
 package com.yatmk.test.adapter.events.services;
 
-
 import com.yatmk.test.adapter.events.events.MailEvent;
 import com.yatmk.test.adapter.events.events.MailEvent.MailFile;
 import com.yatmk.test.ports.domain.exception.ServerSideException;
@@ -25,13 +24,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
-
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class MailService {
 
-	@Value( "${spring.mail.username}" )
+	@Value("${spring.mail.username}")
 	private final String from;
 
 	private final Session session;
@@ -50,11 +48,11 @@ public class MailService {
 			message.setFrom(new InternetAddress(from));
 
 			// add To and CC
-			for ( String dest : mailEvent.getTo() ) {
+			for (String dest : mailEvent.getTo()) {
 				message.addRecipient(RecipientType.TO, new InternetAddress(dest));
 			}
 
-			for ( String dest : mailEvent.getCopy() ) {
+			for (String dest : mailEvent.getCopy()) {
 				message.addRecipient(RecipientType.CC, new InternetAddress(dest));
 			}
 
@@ -68,16 +66,20 @@ public class MailService {
 			multipart.addBodyPart(textBodyPart);
 
 			// add the attachments part
-			List<MailFile> attachments = Objects.isNull(mailEvent.getAttachments()) ? Collections.emptyList() : mailEvent.getAttachments();
-			for ( MailFile mailFile : attachments ) {
-				if ( Objects.isNull(mailFile) ) {
+			List<MailFile> attachments = Objects.isNull(mailEvent.getAttachments())
+					? Collections.emptyList()
+					: mailEvent.getAttachments();
+			for (MailFile mailFile : attachments) {
+				if (Objects.isNull(mailFile)) {
 					continue;
 				}
-				try ( InputStream inputStream = mailFile.getInputStream() ) {
-					if ( Objects.isNull(inputStream) ) {
+				try (InputStream inputStream = mailFile.getInputStream()) {
+					if (Objects.isNull(inputStream)) {
 						continue;
 					}
-					String contentType = mailFile.getContentType() != null ? mailFile.getContentType() : "application/octet-stream";
+					String contentType = mailFile.getContentType() != null
+							? mailFile.getContentType()
+							: "application/octet-stream";
 
 					MimeBodyPart attachmentBodyPart = new MimeBodyPart();
 					DataSource dataSource = new ByteArrayDataSource(inputStream, contentType);
@@ -92,21 +94,21 @@ public class MailService {
 
 			// send Message
 			mailSender.send(message);
-		} catch ( Exception e ) {
+		} catch (Exception e) {
 			throw new ServerSideException(e);
 		}
 	}
 
 	private void validateMail(MailEvent mailEvent) {
-		if ( Objects.isNull(mailEvent) ) {
+		if (Objects.isNull(mailEvent)) {
 			throw new ServerSideException("MailEvent cannot be null");
 		}
 		int toSize = mailEvent.getTo().size();
-		if ( toSize == 0 ) {
+		if (toSize == 0) {
 			throw new ServerSideException("MailEvent must have at least one recipient");
 		}
 		long totalSize = mailEvent.getAttachmentsSize();
-		if ( totalSize >= EMAIL_LIMIT_SIZE ) {
+		if (totalSize >= EMAIL_LIMIT_SIZE) {
 			throw new ServerSideException("The total attachment size exceeds the limit");
 		}
 	}

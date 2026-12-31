@@ -1,6 +1,5 @@
 package com.yatmk.test.adapter.output.persistence;
 
-
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -9,14 +8,14 @@ import org.testcontainers.containers.MySQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-
 @Testcontainers
-@SpringBootTest( webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT )
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public abstract class AbstractTestContainer {
 
 	// Define the MySQL container staticly so it's shared across all test classes
 	@Container
-	public static final JdbcDatabaseContainer<?> mysql = new MySQLContainer<>("mysql:8.0").withDatabaseName("testdb").withUsername("testuser").withPassword("testpass");
+	public static final JdbcDatabaseContainer<?> mysql = new MySQLContainer<>("mysql:8.0").withDatabaseName("testdb")
+			.withUsername("testuser").withPassword("testpass");
 
 	// DynamicPropertySource injects the container's random port into Spring
 	// properties

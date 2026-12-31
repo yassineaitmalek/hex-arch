@@ -1,19 +1,17 @@
 package com.yatmk.test.ports.input.rest;
 
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
 import com.yatmk.test.ports.domain.dto.VersionDTO;
 import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.input.rest.abstractControllers.swagger.CommonErrors;
 import com.yatmk.test.ports.input.rest.abstractControllers.swagger.DefaultHeaders;
-
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Tag(name = "version")
 @DefaultHeaders

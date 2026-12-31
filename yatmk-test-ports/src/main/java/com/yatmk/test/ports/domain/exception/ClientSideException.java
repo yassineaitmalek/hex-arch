@@ -1,6 +1,5 @@
 package com.yatmk.test.ports.domain.exception;
 
-
 public class ClientSideException extends RuntimeException {
 
 	public ClientSideException(String message) {

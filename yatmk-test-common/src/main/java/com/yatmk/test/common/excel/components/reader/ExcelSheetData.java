@@ -1,6 +1,5 @@
 package com.yatmk.test.common.excel.components.reader;
 
-
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -10,7 +9,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 
 @Builder
 @Setter
@@ -32,7 +30,8 @@ public class ExcelSheetData {
 	private Integer nbColumns;
 
 	public <T> List<T> parse(SimpleExcelParser<T> parser) {
-		return Optional.ofNullable(data).orElseGet(Collections::emptyList).stream().map(parser::parse).filter(Optional::isPresent).map(Optional::get).collect(Collectors.toList());
+		return Optional.ofNullable(data).orElseGet(Collections::emptyList).stream().map(parser::parse)
+				.filter(Optional::isPresent).map(Optional::get).collect(Collectors.toList());
 	}
 
 	public <T> Optional<T> parse(ComplexExcelParser<T> parser) {

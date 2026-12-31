@@ -1,6 +1,5 @@
 package com.yatmk.test.adapter.output.persistence.repositories.local.test;
 
-
 import com.yatmk.test.adapter.output.persistence.models.local.TestEntity;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -17,11 +16,10 @@ import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabas
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.ActiveProfiles;
 
-
 @Slf4j
 @DataJpaTest
-@ActiveProfiles( "test" )
-@AutoConfigureTestDatabase( connection = EmbeddedDatabaseConnection.H2 )
+@ActiveProfiles("test")
+@AutoConfigureTestDatabase(connection = EmbeddedDatabaseConnection.H2)
 public class JpaTestEntityRepositoryTest {
 
 	@Autowired
@@ -42,7 +40,8 @@ public class JpaTestEntityRepositoryTest {
 	}
 
 	private long getId() {
-		return jpaTestEntityRepository.findAll().stream().findAny().map(TestEntity::getId).orElseThrow(() -> new RuntimeException("No id found"));
+		return jpaTestEntityRepository.findAll().stream().findAny().map(TestEntity::getId)
+				.orElseThrow(() -> new RuntimeException("No id found"));
 	}
 
 	@Test

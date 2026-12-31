@@ -1,14 +1,5 @@
 package com.yatmk.test.adapter.input.rest.controllers;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.util.UUID;
-
-import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.yatmk.test.adapter.input.rest.config.AbstractResponseController;
 import com.yatmk.test.adapter.input.rest.mappers.MailMapper;
 import com.yatmk.test.ports.domain.dto.MailInput;
@@ -17,8 +8,14 @@ import com.yatmk.test.ports.domain.events.SchedulerParams;
 import com.yatmk.test.ports.events.LocalScheduler;
 import com.yatmk.test.ports.events.SendMailEvent;
 import com.yatmk.test.ports.input.rest.MailController;
-
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.RestController;
 
 @Validated
 @RestController

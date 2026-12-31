@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.IntStream;
-
+import lombok.Getter;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.Font;
@@ -14,8 +14,6 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.util.CellRangeAddress;
-
-import lombok.Getter;
 
 public abstract class SimpleExcelWriter<T> implements ExcelSheetWriter {
 
@@ -55,9 +53,7 @@ public abstract class SimpleExcelWriter<T> implements ExcelSheetWriter {
 		if (Objects.isNull(sheet)) {
 			return;
 		}
-		IntStream.range(0, sheet.getRow(0)
-				.getPhysicalNumberOfCells())
-				.forEach(sheet::autoSizeColumn);
+		IntStream.range(0, sheet.getRow(0).getPhysicalNumberOfCells()).forEach(sheet::autoSizeColumn);
 	}
 
 	private void createLines() {
@@ -151,10 +147,7 @@ public abstract class SimpleExcelWriter<T> implements ExcelSheetWriter {
 	}
 
 	public static <T> SimpleExcelWriter<T> empty(List<String> newHeader, String newSheetName) {
-		return new SimpleExcelWriter<T>(
-				newHeader,
-				Collections.emptyList(),
-				newSheetName) {
+		return new SimpleExcelWriter<T>(newHeader, Collections.emptyList(), newSheetName) {
 			@Override
 			public void write(T entity, int row) {
 				// empty writer

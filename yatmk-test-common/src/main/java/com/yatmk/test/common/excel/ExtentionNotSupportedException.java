@@ -1,6 +1,5 @@
 package com.yatmk.test.common.excel;
 
-
 public class ExtentionNotSupportedException extends RuntimeException {
 
 	public ExtentionNotSupportedException(String message, Throwable cause) {

@@ -1,6 +1,5 @@
 package com.yatmk.test.ports.domain.exception;
 
-
 public class ServerSideException extends RuntimeException {
 
 	public ServerSideException(Exception e) {

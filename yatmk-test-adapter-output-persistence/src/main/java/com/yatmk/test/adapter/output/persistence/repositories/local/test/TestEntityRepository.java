@@ -1,6 +1,5 @@
 package com.yatmk.test.adapter.output.persistence.repositories.local.test;
 
-
 import com.yatmk.test.adapter.output.persistence.mappers.TestEntityMapper;
 import com.yatmk.test.adapter.output.persistence.models.local.TestEntity;
 import com.yatmk.test.ports.domain.exception.ResourceNotFoundException;
@@ -23,7 +22,6 @@ import org.modelmapper.ModelMapper;
 import org.springframework.data.history.Revisions;
 import org.springframework.stereotype.Repository;
 
-
 @Repository
 @RequiredArgsConstructor
 public class TestEntityRepository implements TestDAO {
@@ -40,7 +38,7 @@ public class TestEntityRepository implements TestDAO {
 	private TestEntity getEntity(Long id) {
 		Objects.requireNonNull(id, "id must not be null");
 		Optional<TestEntity> testEntityOptional = jpaTestEntityRepository.findById(id);
-		if ( testEntityOptional.isEmpty() ) {
+		if (testEntityOptional.isEmpty()) {
 			throw new ResourceNotFoundException("test with id " + id + " not found");
 		}
 		return testEntityOptional.get();
@@ -49,7 +47,7 @@ public class TestEntityRepository implements TestDAO {
 	private List<TestEntity> getEntityRevisions(Long id) {
 		Objects.requireNonNull(id, "id must not be null");
 		Revisions<Long, TestEntity> revisions = jpaTestEntityRepository.findRevisions(id);
-		if ( Objects.isNull(revisions) || revisions.isEmpty() ) {
+		if (Objects.isNull(revisions) || revisions.isEmpty()) {
 			throw new ResourceNotFoundException("test with id " + id + " not found");
 		}
 		return revisions.stream().map(e -> e.getEntity()).collect(Collectors.toList());
@@ -66,7 +64,8 @@ public class TestEntityRepository implements TestDAO {
 
 	@Override
 	public List<TestDTO> getAudit(Long id) {
-		return this.getEntityRevisions(id).stream().filter(Objects::nonNull).map(testEntityMapper::toDTO).collect(Collectors.toList());
+		return this.getEntityRevisions(id).stream().filter(Objects::nonNull).map(testEntityMapper::toDTO)
+				.collect(Collectors.toList());
 
 	}
 
@@ -98,11 +97,12 @@ public class TestEntityRepository implements TestDAO {
 	}
 
 	public TestEntity findById(Long id) {
-		TypedQuery<TestEntity> query = entityManager.createQuery("SELECT p FROM TestEntity p where p.id = :id", TestEntity.class);
+		TypedQuery<TestEntity> query = entityManager.createQuery("SELECT p FROM TestEntity p where p.id = :id",
+				TestEntity.class);
 		query.setParameter("id", id);
 		TestEntity testEntity = query.getSingleResult();
 
-		if ( Objects.isNull(testEntity) ) {
+		if (Objects.isNull(testEntity)) {
 			throw new ResourceNotFoundException("test with id " + id + " not found");
 		}
 		return testEntity;

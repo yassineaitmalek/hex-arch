@@ -1,6 +1,5 @@
 package com.yatmk.test.common.qrcode;
 
-
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
@@ -10,7 +9,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
 
 @Component
 @RequiredArgsConstructor
@@ -33,7 +31,7 @@ public class QrCodeEncoder {
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
 			MatrixToImageWriter.writeToStream(bitMatrix, EXT, baos);
 			return baos.toByteArray();
-		} catch ( Exception e ) {
+		} catch (Exception e) {
 			throw new RuntimeException("Failed to encode QR code", e);
 		}
 	}

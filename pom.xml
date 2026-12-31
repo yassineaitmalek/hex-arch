@@ -296,15 +296,25 @@
           <version>2.43.0</version>
           <configuration>
             <java>
-              <eclipse>
+              <!-- <eclipse>
                 <file>${project.basedir}/../format-rules.xml</file>
-              </eclipse>
+              </eclipse> -->
+              <eclipse />
               <removeUnusedImports />
               <importOrder>
                 <order />
               </importOrder>
             </java>
           </configuration>
+          <executions>
+            <execution>
+              <id>spotless-apply-on-compile</id>
+              <phase>compile</phase>
+              <goals>
+                <goal>apply</goal>
+              </goals>
+            </execution>
+          </executions>
         </plugin>
       </plugins>
     </pluginManagement>
