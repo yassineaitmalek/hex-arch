@@ -9,6 +9,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.yatmk.test.adapter.input.rest.config.AbstractResponseController;
 import com.yatmk.test.common.qrcode.QrCodeDecoder;
 import com.yatmk.test.common.qrcode.QrCodeEncoder;
 import com.yatmk.test.ports.domain.dto.FileInput;
@@ -23,7 +24,7 @@ import lombok.RequiredArgsConstructor;
 @Validated
 @RestController
 @RequiredArgsConstructor
-public class QrCodeControllerImpl implements QrCodeController {
+public class QrCodeControllerImpl implements QrCodeController, AbstractResponseController {
 
 	private final QrCodeEncoder qrCodeEncoder;
 

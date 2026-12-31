@@ -7,8 +7,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.yatmk.test.ports.domain.dto.VersionDTO;
 import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
-import com.yatmk.test.ports.input.rest.abstractControllers.AbstractRequestController;
-import com.yatmk.test.ports.input.rest.abstractControllers.AbstractResponseController;
 import com.yatmk.test.ports.input.rest.abstractControllers.swagger.CommonErrors;
 import com.yatmk.test.ports.input.rest.abstractControllers.swagger.DefaultHeaders;
 
@@ -20,7 +18,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @Tag(name = "version")
 @DefaultHeaders
 @RequestMapping(VersionController.PATH)
-public interface VersionController extends AbstractResponseController, AbstractRequestController {
+public interface VersionController {
 
 	public static final String PATH = "/api/version";
 

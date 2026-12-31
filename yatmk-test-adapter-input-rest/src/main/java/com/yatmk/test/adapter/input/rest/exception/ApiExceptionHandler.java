@@ -1,24 +1,21 @@
 package com.yatmk.test.adapter.input.rest.exception;
 
+import com.yatmk.test.adapter.input.rest.config.AbstractErrorController;
+import com.yatmk.test.ports.domain.exception.ClientSideException;
+import com.yatmk.test.ports.domain.exception.ResourceNotFoundException;
+import com.yatmk.test.ports.domain.exception.ServerSideException;
+import com.yatmk.test.ports.domain.exception.TooManyRequestsException;
+import com.yatmk.test.ports.domain.presentation.ApiExceptionResponse;
+
 import java.util.UUID;
-
 import javax.validation.ConstraintViolationException;
-
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
-
-import com.yatmk.test.ports.domain.exception.ClientSideException;
-import com.yatmk.test.ports.domain.exception.ResourceNotFoundException;
-import com.yatmk.test.ports.domain.exception.ServerSideException;
-import com.yatmk.test.ports.domain.exception.TooManyRequestsException;
-import com.yatmk.test.ports.domain.presentation.ApiExceptionResponse;
-import com.yatmk.test.ports.input.rest.abstractControllers.AbstractErrorController;
-
-import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @ControllerAdvice

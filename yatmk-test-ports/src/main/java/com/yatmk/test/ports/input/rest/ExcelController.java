@@ -1,7 +1,5 @@
 package com.yatmk.test.ports.input.rest;
 
-import java.util.List;
-
 import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.yatmk.test.ports.domain.dto.FileInput;
 import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
-import com.yatmk.test.ports.input.rest.abstractControllers.AbstractResponseController;
 
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -21,7 +18,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RequestMapping(ExcelController.PATH)
 @Tag(name = "excel-io", description = "Excel Input/Output")
-public interface ExcelController extends AbstractResponseController {
+public interface ExcelController {
 
 	public static final String PATH = "/api/excel-io";
 

@@ -1,18 +1,19 @@
 package com.yatmk.test.adapter.events.events;
 
+
 import java.io.InputStream;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.context.ApplicationEvent;
+
 
 @Setter
 @Getter
@@ -36,8 +37,7 @@ public class MailEvent extends ApplicationEvent {
 	 * @param files
 	 */
 	public MailEvent(
-			Object source, List<String> to, List<String> copy, String subject, String body,
-			List<MailFile> attachments) {
+	                 Object source, List<String> to, List<String> copy, String subject, String body, List<MailFile> attachments) {
 		super(source);
 		this.to = to;
 		this.copy = copy;
@@ -67,33 +67,21 @@ public class MailEvent extends ApplicationEvent {
 	}
 
 	public List<String> getTo() {
-		if (Objects.isNull(to)) {
+		if ( Objects.isNull(to) ) {
 			return Collections.emptyList();
 		}
-		return to.stream()
-				.filter(Objects::nonNull)
-				.filter(s -> !s.isEmpty())
-				.distinct().collect(Collectors.toList());
+		return to.stream().filter(Objects::nonNull).filter(s -> !s.isEmpty()).distinct().collect(Collectors.toList());
 	}
 
 	public List<String> getCopy() {
-		if (Objects.isNull(copy)) {
+		if ( Objects.isNull(copy) ) {
 			return Collections.emptyList();
 		}
-		return copy.stream()
-				.filter(Objects::nonNull)
-				.filter(s -> !s.isEmpty())
-				.distinct().collect(Collectors.toList());
+		return copy.stream().filter(Objects::nonNull).filter(s -> !s.isEmpty()).distinct().collect(Collectors.toList());
 	}
 
 	public long getAttachmentsSize() {
-		return Optional.ofNullable(attachments)
-				.orElseGet(Collections::emptyList)
-				.stream()
-				.filter(Objects::nonNull)
-				.map(e -> e.getFileSize())
-				.filter(Objects::nonNull)
-				.reduce(0l, (a, b) -> a + b);
+		return Optional.ofNullable(attachments).orElseGet(Collections::emptyList).stream().filter(Objects::nonNull).map(e -> e.getFileSize()).filter(Objects::nonNull).reduce(0l, (a, b) -> a + b);
 	}
 
 }

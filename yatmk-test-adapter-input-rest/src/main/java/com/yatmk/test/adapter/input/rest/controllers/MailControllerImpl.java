@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.yatmk.test.adapter.input.rest.config.AbstractResponseController;
 import com.yatmk.test.adapter.input.rest.mappers.MailMapper;
 import com.yatmk.test.ports.domain.dto.MailInput;
 import com.yatmk.test.ports.domain.events.Mail;
@@ -22,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 @Validated
 @RestController
 @RequiredArgsConstructor
-public class MailControllerImpl implements MailController {
+public class MailControllerImpl implements MailController, AbstractResponseController {
 
 	private final SendMailEvent sendMailEvent;
 

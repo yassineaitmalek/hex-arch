@@ -2,17 +2,16 @@ package com.yatmk.test.adapter.input.rest.controllers;
 
 import java.io.InputStream;
 import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
-import org.apache.poi.ss.usermodel.Sheet;
 import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.yatmk.test.adapter.input.rest.config.AbstractResponseController;
 import com.yatmk.test.common.excel.ExcelService;
 import com.yatmk.test.common.excel.ExcelType;
 import com.yatmk.test.common.excel.components.writer.ExcelSheetExporter;
@@ -29,7 +28,7 @@ import lombok.RequiredArgsConstructor;
 @Validated
 @RestController
 @RequiredArgsConstructor
-public class ExcelControllerImpl implements ExcelController {
+public class ExcelControllerImpl implements ExcelController, AbstractResponseController {
 
 	public static final String PATH = "/api/excel-io";
 
@@ -37,20 +36,26 @@ public class ExcelControllerImpl implements ExcelController {
 
 	@Override
 	public ResponseEntity<byte[]> downloadSimpleXLSX() {
-		SimpleExcelWriter<TestDTO> writer = new SimpleExcelWriter<TestDTO>() {
+		SimpleExcelWriter<TestDTO> writer = new SimpleExcelWriter<TestDTO>(
+				Arrays.asList("id", "str1", "str2", "str3", "str4"),
+				LongStream.range(1, 1000)
+						.mapToObj(TestDTO::new)
+						.collect(Collectors.toList()),
+				"TestModelSimple"
+
+		) {
 			@Override
-			public void write(TestDTO entity, Sheet sheet, AtomicInteger row, AtomicInteger column) {
-				addLabel(sheet, column, row, entity.getId());
-				addLabel(sheet, column, row, entity.getAttr1());
-				addLabel(sheet, column, row, entity.getAttr2());
-				addLabel(sheet, column, row, entity.getAttr3());
-				addLabel(sheet, column, row, entity.getAttr4());
+			public void write(TestDTO entity, int row) {
+				int column = 0;
+				addLabel(column++, row, entity.getId());
+				addLabel(column++, row, entity.getAttr1());
+				addLabel(column++, row, entity.getAttr2());
+				addLabel(column++, row, entity.getAttr3());
+				addLabel(column++, row, entity.getAttr4());
 			}
 
 		};
-		writer.setHeader(Arrays.asList("id", "str1", "str2", "str3", "str4"));
-		writer.setSheetName("str");
-		writer.setLines(LongStream.range(1, 1000).mapToObj(TestDTO::new).collect(Collectors.toList()));
+
 		ExcelSheetExporter excelSheetExporter = excelService.exportWorkBook(ExcelType.XLSX, "TestModelSimple", writer);
 
 		return download(

@@ -4,7 +4,6 @@ import com.yatmk.test.ports.domain.dto.MailInput;
 import com.yatmk.test.ports.domain.events.Mail;
 import com.yatmk.test.ports.domain.events.Mail.MailFile;
 import com.yatmk.test.ports.domain.exception.ServerSideException;
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.Collections;
 import java.util.List;
@@ -16,7 +15,7 @@ import org.mapstruct.factory.Mappers;
 import org.springframework.web.multipart.MultipartFile;
 
 @Mapper(componentModel = "spring")
-public abstract class MailMapper {
+public interface MailMapper {
 
 	public static final MailMapper INSTANCE = Mappers.getMapper(MailMapper.class);
 
@@ -25,20 +24,16 @@ public abstract class MailMapper {
 	public abstract Mail toDomain(MailInput mailInput);
 
 	// 2. Collection mapping: MapStruct calls this for the 'attachments' list
-	protected List<MailFile> mapAttachments(List<MultipartFile> files) {
+	default List<MailFile> mapAttachments(List<MultipartFile> files) {
 		return Optional.ofNullable(files).orElseGet(Collections::emptyList).stream().map(this::fileToMailFile)
 				.collect(Collectors.toList());
 	}
 
 	// 3. Custom logic: Handles the try-catch and builder logic
-	protected MailFile fileToMailFile(MultipartFile file) {
+	default MailFile fileToMailFile(MultipartFile file) {
 		try (InputStream inputStream = file.getInputStream()) {
-			return MailFile.builder()
-					.fileName(file.getOriginalFilename())
-					.contentType(file.getContentType())
-					.inputStream(inputStream)
-					.fileSize(file.getSize())
-					.build();
+			return MailFile.builder().fileName(file.getOriginalFilename()).contentType(file.getContentType())
+					.inputStream(inputStream).fileSize(file.getSize()).build();
 		} catch (Exception e) {
 			throw new ServerSideException("Error processing file: " + file.getOriginalFilename(), e);
 		}

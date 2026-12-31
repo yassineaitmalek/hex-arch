@@ -1,4 +1,4 @@
-package com.yatmk.test.ports.input.rest.abstractControllers;
+package com.yatmk.test.adapter.input.rest.config;
 
 import com.yatmk.test.ports.domain.exception.ClientSideException;
 import com.yatmk.test.ports.domain.presentation.ApiDataRequest;

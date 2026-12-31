@@ -4,6 +4,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.yatmk.test.adapter.input.rest.config.AbstractResponseController;
 import com.yatmk.test.adapter.input.rest.config.properties.AppRestVersionProperies;
 import com.yatmk.test.ports.domain.dto.VersionDTO;
 import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
@@ -14,7 +15,7 @@ import lombok.RequiredArgsConstructor;
 @Validated
 @RestController
 @RequiredArgsConstructor
-public class VersionControllerImpl implements VersionController {
+public class VersionControllerImpl implements VersionController, AbstractResponseController {
 
 	private final AppRestVersionProperies appRestVersionProperies;
 

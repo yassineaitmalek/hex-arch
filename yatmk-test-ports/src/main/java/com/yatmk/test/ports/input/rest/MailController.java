@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.yatmk.test.ports.domain.dto.MailInput;
-import com.yatmk.test.ports.input.rest.abstractControllers.AbstractResponseController;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -18,7 +17,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RequestMapping(MailController.PATH)
 @Tag(name = "mail", description = "Operations for Mail")
-public interface MailController extends AbstractResponseController {
+public interface MailController {
 
 	public static final String PATH = "/api/mail";
 
@@ -36,4 +35,5 @@ public interface MailController extends AbstractResponseController {
 	@PutMapping(value = "/scheduled", consumes = {
 			MediaType.MULTIPART_FORM_DATA_VALUE }, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Void> sendMailScheduled(@ParameterObject @ModelAttribute MailInput mailInput);
+
 }

@@ -1,6 +1,5 @@
 package com.yatmk.test.common.excel.reader;
 
-
 import com.yatmk.test.common.excel.ExcelType;
 import com.yatmk.test.common.excel.components.reader.ExcelSheetData;
 import com.yatmk.test.common.utility.CheckUtility;
@@ -21,36 +20,44 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.springframework.stereotype.Service;
 
-
 @Service
 @RequiredArgsConstructor
 public class ExcelReaderService {
 
 	public List<ExcelSheetData> readExcel(InputStream in, ExcelType ext, boolean isHeader) {
-		try ( Workbook workbook = ExcelType.loadWorkbook(in, ext) ) {
+		try (in; Workbook workbook = ExcelType.loadWorkbook(in, ext)) {
 			AtomicInteger index = new AtomicInteger(0);
-			return IntStream.range(0, workbook.getNumberOfSheets()).mapToObj(workbook::getSheetAt).map(e -> getSheetData(e, index, isHeader)).collect(Collectors.toList());
-		} catch ( Exception e ) {
+			return IntStream.range(0, workbook.getNumberOfSheets()).mapToObj(workbook::getSheetAt)
+					.map(e -> getSheetData(e, index, isHeader)).collect(Collectors.toList());
+		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
 	}
 
 	public int maxColumns(Sheet sheet) {
-		return IntStream.range(0, sheet.getPhysicalNumberOfRows()).mapToObj(sheet::getRow).filter(Objects::nonNull).map(Row::getPhysicalNumberOfCells).filter(Objects::nonNull).max(Integer::compareTo).filter(Objects::nonNull).orElseGet(() -> 0);
+		return IntStream.range(0, sheet.getPhysicalNumberOfRows())
+				.mapToObj(sheet::getRow).filter(Objects::nonNull)
+				.map(Row::getPhysicalNumberOfCells)
+				.filter(Objects::nonNull)
+				.max(Integer::compareTo)
+				.filter(Objects::nonNull).orElseGet(() -> 0);
 	}
 
 	public ExcelSheetData getSheetData(Sheet sheet, AtomicInteger index, boolean isHeader) {
 		int maxColumns = maxColumns(sheet);
-		List<List<String>> rows = IntStream.range((isHeader) ? 1 : 0, sheet.getPhysicalNumberOfRows()).mapToObj(sheet::getRow).map(row -> readLine(row, maxColumns)).collect(Collectors.toList());
+		List<List<String>> rows = IntStream.range((isHeader) ? 1 : 0, sheet.getPhysicalNumberOfRows())
+				.mapToObj(sheet::getRow).map(row -> readLine(row, maxColumns)).collect(Collectors.toList());
 
-		List<String> header = IntStream.range(0, (isHeader) ? 1 : 0).mapToObj(sheet::getRow).map(row -> readLine(row, maxColumns)).findFirst().orElseGet(Collections::emptyList);
+		List<String> header = IntStream.range(0, (isHeader) ? 1 : 0).mapToObj(sheet::getRow)
+				.map(row -> readLine(row, maxColumns)).findFirst().orElseGet(Collections::emptyList);
 
-		return ExcelSheetData.builder().sheetName(sheet.getSheetName()).index(index.getAndIncrement()).header(header).data(rows).nbRows(rows.size()).nbColumns(maxColumns).build();
+		return ExcelSheetData.builder().sheetName(sheet.getSheetName()).index(index.getAndIncrement()).header(header)
+				.data(rows).nbRows(rows.size()).nbColumns(maxColumns).build();
 	}
 
 	public String numericOrDate(Cell cell) {
 		int isCellDateFormatted = DateUtil.isCellDateFormatted(cell) ? 1 : 0;
-		switch ( isCellDateFormatted ) {
+		switch (isCellDateFormatted) {
 			case 1:
 				return DateUtility.getSimpleDateFormat_YYYY_MM_DD().format(cell.getDateCellValue());
 			case 0:
@@ -61,7 +68,7 @@ public class ExcelReaderService {
 	}
 
 	public String getCellValue(Cell cell) {
-		switch ( cell.getCellType() ) {
+		switch (cell.getCellType()) {
 			case NUMERIC:
 				return numericOrDate(cell);
 			case STRING:
@@ -84,7 +91,7 @@ public class ExcelReaderService {
 	public String readLineImpl(Row row, int index) {
 		try {
 			return checkField(getCellValue(row.getCell(index)));
-		} catch ( Exception e ) {
+		} catch (Exception e) {
 			return null;
 		}
 	}

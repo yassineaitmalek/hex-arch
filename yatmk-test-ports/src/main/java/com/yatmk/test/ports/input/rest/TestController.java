@@ -16,8 +16,6 @@ import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.test.TestCreation;
 import com.yatmk.test.ports.domain.test.TestDTO;
 import com.yatmk.test.ports.domain.test.TestUpdate;
-import com.yatmk.test.ports.input.rest.abstractControllers.AbstractRequestController;
-import com.yatmk.test.ports.input.rest.abstractControllers.AbstractResponseController;
 import com.yatmk.test.ports.input.rest.abstractControllers.swagger.CommonErrors;
 import com.yatmk.test.ports.input.rest.abstractControllers.swagger.DefaultHeaders;
 
@@ -30,7 +28,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @DefaultHeaders
 @RequestMapping(TestController.PATH)
 @Tag(name = "test", description = "Operations for Test")
-public interface TestController extends AbstractResponseController, AbstractRequestController {
+public interface TestController {
 
 	public static final String PATH = "/api/test";
 

@@ -1,10 +1,8 @@
 package com.yatmk.test.common.excel.components.writer;
 
-
-import java.util.Optional;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.Objects;
 import java.util.stream.IntStream;
-import lombok.Data;
+
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.FillPatternType;
@@ -16,50 +14,73 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.VerticalAlignment;
 import org.apache.poi.ss.usermodel.Workbook;
 
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public abstract class ComplexExcelWriter<T> implements ExcelSheetWriter {
 
-	protected T entity;
+	@Getter
+	private final T entity;
 
-	protected String sheetName;
+	@Getter
+	private final String sheetName;
 
-	protected AtomicInteger sheetIndex;
+	private Sheet sheet;
 
-	public abstract void write(T entity, Workbook workbook, Sheet sheet);
+	private Workbook workbook;
+
+	public ComplexExcelWriter(T entity, String sheetName) {
+		this.entity = entity;
+		this.sheetName = sheetName;
+	}
+
+	public abstract void write(T entity);
 
 	@Override
 	public void write(Workbook workbook) {
+		Objects.requireNonNull(workbook, "Workbook cannot be null");
+		this.workbook = workbook;
 		Sheet sheet = workbook.createSheet(getSheetName());
-		write(entity, workbook, sheet);
-		autoSize(sheet);
+		this.sheet = sheet;
+		if (Objects.nonNull(entity)) {
+			write(entity);
+		}
+		autoSize();
 	}
 
-	public void autoSize(Sheet sheet) {
+	public void autoSize() {
+		if (Objects.isNull(sheet)) {
+			return;
+		}
 		IntStream.range(0, 11).forEach(sheet::autoSizeColumn);
 	}
 
-	public Font blackFont(Workbook workbook, Short value) {
+	public Font blackFont(short value) {
+		if (Objects.isNull(workbook)) {
+			throw new IllegalArgumentException("Workbook cannot be null");
+		}
 		Font font = workbook.createFont();
 		font.setColor(IndexedColors.BLACK.index);
 		font.setBold(true);
-		font.setFontHeight(( short ) 10);
+		font.setFontHeight((short) 10);
 		font.setFontHeightInPoints(value);
 
 		return font;
 	}
 
-	public Font whiteFont(Workbook workbook, Short value) {
+	public Font whiteFont(Short value) {
 		Font font = workbook.createFont();
 		font.setColor(IndexedColors.WHITE.index);
 		font.setBold(true);
-		font.setFontHeight(( short ) 10);
+		font.setFontHeight((short) 10);
 		font.setFontHeightInPoints(value);
 
 		return font;
 	}
 
-	public CellStyle styleOutside(Workbook workbook, Font font) {
+	public CellStyle styleOutside(Font font) {
 		CellStyle style = workbook.createCellStyle();
 		style.setAlignment(HorizontalAlignment.CENTER);
 		style.setVerticalAlignment(VerticalAlignment.CENTER);
@@ -70,7 +91,7 @@ public abstract class ComplexExcelWriter<T> implements ExcelSheetWriter {
 		return style;
 	}
 
-	public CellStyle styleIntside(Workbook workbook, Font font) {
+	public CellStyle styleIntside(Font font) {
 		CellStyle style = workbook.createCellStyle();
 		style.setAlignment(HorizontalAlignment.CENTER);
 		style.setVerticalAlignment(VerticalAlignment.CENTER);
@@ -81,7 +102,7 @@ public abstract class ComplexExcelWriter<T> implements ExcelSheetWriter {
 		return style;
 	}
 
-	public CellStyle styleSubRow(Workbook workbook, Font font) {
+	public CellStyle styleSubRow(Font font) {
 		CellStyle style = workbook.createCellStyle();
 		style.setAlignment(HorizontalAlignment.CENTER);
 		style.setVerticalAlignment(VerticalAlignment.CENTER);
@@ -92,7 +113,7 @@ public abstract class ComplexExcelWriter<T> implements ExcelSheetWriter {
 		return style;
 	}
 
-	public CellStyle styleNeutral(Workbook workbook, Font font) {
+	public CellStyle styleNeutral(Font font) {
 		CellStyle style = workbook.createCellStyle();
 		style.setAlignment(HorizontalAlignment.CENTER);
 		style.setVerticalAlignment(VerticalAlignment.CENTER);
@@ -102,17 +123,39 @@ public abstract class ComplexExcelWriter<T> implements ExcelSheetWriter {
 	}
 
 	private String print(Object attribute) {
-		return Optional.ofNullable(attribute).map(Object::toString).orElseGet(String::new);
+		if (Objects.isNull(attribute)) {
+			return "";
+		}
+		return attribute.toString();
 	}
 
-	public Row getOrCreateRow(Sheet sheet, int rowIndex) {
-		return Optional.ofNullable(sheet.getRow(rowIndex)).orElseGet(() -> sheet.createRow(rowIndex));
+	private Row getOrCreateRow(int rowIndex) {
+		if (Objects.isNull(sheet)) {
+			throw new IllegalStateException("Sheet is null, cannot create row");
+		}
+		Row row = sheet.getRow(rowIndex);
+		if (Objects.isNull(row)) {
+			row = sheet.createRow(rowIndex);
+		}
+		return row;
 	}
 
-	public void addLabel(Sheet sheet, int row, int column, Object attribute, CellStyle style) {
-		Cell cell = getOrCreateRow(sheet, row).createCell(column);
+	public void addLabel(int column, int row, Object attribute, CellStyle style) {
+		Row rowObj = getOrCreateRow(row);
+		Cell cell = rowObj.createCell(column);
 		cell.setCellValue(print(attribute));
 		cell.setCellStyle(style);
 	}
 
+	public static <T> ComplexExcelWriter<T> empty(String newSheetName) {
+		return new ComplexExcelWriter<T>(
+				null,
+				newSheetName) {
+			@Override
+			public void write(T entity) {
+				// empty writer
+			}
+
+		};
+	}
 }

@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.yatmk.test.ports.domain.dto.FileInput;
 import com.yatmk.test.ports.domain.dto.QrInput;
 import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
-import com.yatmk.test.ports.input.rest.abstractControllers.AbstractResponseController;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -21,7 +20,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RequestMapping(QrCodeController.PATH)
 @Tag(name = "qr-code", description = "Operations for QR Code")
-public interface QrCodeController extends AbstractResponseController {
+public interface QrCodeController {
 
 	public static final String PATH = "/api/qr-code";
 
