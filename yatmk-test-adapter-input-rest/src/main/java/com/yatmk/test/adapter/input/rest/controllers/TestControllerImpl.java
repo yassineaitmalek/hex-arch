@@ -23,27 +23,29 @@ public class TestControllerImpl implements TestController, AbstractResponseContr
 
 	@Override
 	public ResponseEntity<ApiDataResponse<TestDTO>> createTest(TestCreation creation) {
-		return create(() -> testBusinessService.create(creation));
+
+		return create(testBusinessService.create(creation));
 	}
 
 	@Override
 	public ResponseEntity<ApiDataResponse<List<TestDTO>>> getAudit(Long id) {
-		return ok(() -> testBusinessService.getAudit(id));
+		return ok(testBusinessService.getAudit(id));
 	}
 
 	@Override
 	public ResponseEntity<ApiDataResponse<TestDTO>> get(Long id) {
-		return ok(() -> testBusinessService.get(id));
+		return ok(testBusinessService.get(id));
 	}
 
 	@Override
 	public ResponseEntity<Void> delete(Long id) {
-		return noContent(() -> testBusinessService.delete(id));
+		testBusinessService.delete(id);
+		return noContent();
 	}
 
 	@Override
 	public ResponseEntity<ApiDataResponse<TestDTO>> update(Long id, TestUpdate update) {
-		return ok(() -> testBusinessService.update(id, update));
+		return ok(testBusinessService.update(id, update));
 	}
 
 }

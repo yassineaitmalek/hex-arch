@@ -19,7 +19,8 @@ public class VersionControllerImpl implements VersionController, AbstractRespons
 
 	@Override
 	public ResponseEntity<ApiDataResponse<VersionDTO>> getVersion() {
-		return ok(() -> VersionDTO.builder().version(appRestVersionProperies.getVersion()).build());
+		VersionDTO versionDTO = VersionDTO.builder().version(appRestVersionProperies.getVersion()).build();
+		return ok(versionDTO);
 	}
 
 }

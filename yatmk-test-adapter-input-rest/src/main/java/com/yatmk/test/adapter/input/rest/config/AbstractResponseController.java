@@ -1,32 +1,39 @@
 package com.yatmk.test.adapter.input.rest.config;
 
-import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
-import com.yatmk.test.ports.domain.presentation.ApiDownloadInput;
-import com.yatmk.test.ports.domain.presentation.ApiPartialInput;
-import java.util.function.Supplier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
+import com.yatmk.test.ports.domain.presentation.ApiDownloadInput;
+import com.yatmk.test.ports.domain.presentation.ApiPartialInput;
+
 public interface AbstractResponseController {
-	public default <T> ResponseEntity<ApiDataResponse<T>> ok(Supplier<T> supplier) {
-		return ResponseEntity.status(HttpStatus.OK).body(ApiDataResponse.<T>builder().data(supplier.get())
-				.httpStatus(HttpStatus.OK.value()).status(HttpStatus.OK.toString()).build());
+	public default <T> ResponseEntity<ApiDataResponse<T>> ok(T data) {
+		HttpStatus status = HttpStatus.OK;
+		return ResponseEntity.status(status).body(ApiDataResponse.<T>builder().data(data)
+				.httpStatus(status.value()).status(status.toString()).build());
 	}
 
-	public default <T> ResponseEntity<ApiDataResponse<T>> create(Supplier<T> supplier) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(ApiDataResponse.<T>builder().data(supplier.get())
-				.httpStatus(HttpStatus.CREATED.value()).status(HttpStatus.CREATED.toString()).build());
+	public default <T> ResponseEntity<ApiDataResponse<T>> create(T data) {
+		HttpStatus status = HttpStatus.CREATED;
+		return ResponseEntity.status(status).body(ApiDataResponse.<T>builder().data(data)
+				.httpStatus(status.value()).status(status.toString()).build());
 	}
 
-	public default ResponseEntity<Void> noContent(Runnable runnable) {
-		runnable.run();
+	public default ResponseEntity<Void> noContent() {
+
 		return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 	}
 
-	public default <T> ResponseEntity<ApiDataResponse<T>> async(Runnable runnable, Supplier<T> supplier) {
-		runnable.run();
-		return ResponseEntity.status(HttpStatus.ACCEPTED).body(ApiDataResponse.<T>builder().data(supplier.get())
-				.httpStatus(HttpStatus.ACCEPTED.value()).status(HttpStatus.ACCEPTED.toString()).build());
+	public default <T> ResponseEntity<ApiDataResponse<T>> async(T data) {
+
+		HttpStatus status = HttpStatus.ACCEPTED;
+		return ResponseEntity.status(status)
+				.body(ApiDataResponse.<T>builder()
+						.data(data)
+						.httpStatus(status.value())
+						.status(status.toString())
+						.build());
 	}
 
 	public default ResponseEntity<byte[]> download(ApiDownloadInput apiDownloadInput) {

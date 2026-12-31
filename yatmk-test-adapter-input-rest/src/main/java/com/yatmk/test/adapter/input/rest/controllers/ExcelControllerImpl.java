@@ -60,7 +60,8 @@ public class ExcelControllerImpl implements ExcelController, AbstractResponseCon
 	public ResponseEntity<ApiDataResponse<Object>> importSimpleXLSX(
 			@ParameterObject @ModelAttribute FileInput fileDTO) {
 		try (InputStream in = fileDTO.getFile().getInputStream()) {
-			return ok(() -> excelService.readExcel(in, ExcelType.XLSX, true));
+			Object result = excelService.readExcel(in, ExcelType.XLSX, true);
+			return ok(result);
 		} catch (Exception e) {
 			throw new ServerSideException(e);
 		}

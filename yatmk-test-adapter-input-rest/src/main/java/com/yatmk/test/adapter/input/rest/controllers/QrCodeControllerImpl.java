@@ -9,6 +9,7 @@ import com.yatmk.test.ports.domain.exception.ServerSideException;
 import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.presentation.ApiDownloadInput;
 import com.yatmk.test.ports.input.rest.QrCodeController;
+
 import java.io.InputStream;
 import java.util.Objects;
 import java.util.UUID;
@@ -33,7 +34,8 @@ public class QrCodeControllerImpl implements QrCodeController, AbstractResponseC
 		Objects.requireNonNull(input.getFile(), "file must not be null");
 		MultipartFile file = input.getFile();
 		try (InputStream stream = file.getInputStream()) {
-			return ok(() -> qrCodeDecoder.decode(stream));
+			String decodedText = qrCodeDecoder.decode(stream);
+			return ok(decodedText);
 		} catch (Exception e) {
 			throw new ServerSideException("Failed to decode QR Code", e);
 		}

@@ -31,7 +31,8 @@ public class MailControllerImpl implements MailController, AbstractResponseContr
 	@Override
 	public ResponseEntity<Void> sendMail(MailInput mailInput) {
 		Mail mail = mailMapper.toDomain(mailInput);
-		return noContent(() -> sendMailEvent.send(mail));
+		sendMailEvent.send(mail);
+		return noContent();
 	}
 
 	@Override
@@ -43,8 +44,8 @@ public class MailControllerImpl implements MailController, AbstractResponseContr
 		SchedulerParams<Mail> schedulerParams = SchedulerParams.<Mail>builder().object(mail).jobName("mailJob")
 				.mapKey("mail").jobId(UUID.randomUUID().toString()).group("MAIL_GROUP").description("scheduel mail")
 				.startAt(ZonedDateTime.of(starTime, ZoneId.of("Africa/Casablanca"))).reccurent(Boolean.FALSE).build();
-
-		return noContent(() -> localScheduler.schedule(schedulerParams));
+		localScheduler.schedule(schedulerParams);
+		return noContent();
 	}
 
 }
