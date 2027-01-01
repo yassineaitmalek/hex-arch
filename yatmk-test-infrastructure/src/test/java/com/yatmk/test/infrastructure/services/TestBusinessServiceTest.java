@@ -11,7 +11,8 @@ import static org.mockito.Mockito.when;
 import com.yatmk.test.ports.domain.test.TestCreation;
 import com.yatmk.test.ports.domain.test.TestDTO;
 import com.yatmk.test.ports.domain.test.TestUpdate;
-import com.yatmk.test.ports.output.TestPort;
+import com.yatmk.test.ports.infrastructure.TestBusinessService;
+import com.yatmk.test.ports.output.TestDAO;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Arrays;
@@ -25,13 +26,13 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
-public class BuinessServiceTest {
+public class TestBusinessServiceTest {
 
 	@InjectMocks
-	private BuinessService buinessService;
+	private TestBusinessService buinessService;
 
 	@Mock
-	private TestPort testPort;
+	private TestDAO testDAO;
 
 	@BeforeEach
 	public void before() {
@@ -45,7 +46,7 @@ public class BuinessServiceTest {
 
 	@Test
 	public void testMethod() {
-		assertNotNull(testPort); // Now it's initialized!
+		assertNotNull(testDAO); // Now it's initialized!
 	}
 
 	@Test
@@ -54,12 +55,12 @@ public class BuinessServiceTest {
 
 		TestDTO testDTO = new TestDTO(1L, "Test Name", BigInteger.ONE, Boolean.FALSE, BigDecimal.TEN);
 
-		when(testPort.save(any(TestCreation.class))).thenReturn(testDTO);
+		when(testDAO.save(any(TestCreation.class))).thenReturn(testDTO);
 
 		TestDTO createdTest = buinessService.create(creation);
 
 		assertNotNull(createdTest);
-		verify(testPort, times(1)).save(any(TestCreation.class));
+		verify(testDAO, times(1)).save(any(TestCreation.class));
 	}
 
 	@Test
@@ -69,12 +70,12 @@ public class BuinessServiceTest {
 		TestDTO testDTO = new TestDTO(1L, "Test Name", BigInteger.ONE, Boolean.FALSE, BigDecimal.TEN);
 
 		List<TestDTO> testDTOs = Arrays.asList(testDTO);
-		when(testPort.getAudit(any(Long.class))).thenReturn(testDTOs);
+		when(testDAO.getAudit(any(Long.class))).thenReturn(testDTOs);
 
 		List<TestDTO> audit = buinessService.getAudit(id);
 		assertNotNull(audit);
 		assertFalse(audit.isEmpty());
-		verify(testPort, times(1)).getAudit(id);
+		verify(testDAO, times(1)).getAudit(id);
 	}
 
 	@Test
@@ -83,23 +84,23 @@ public class BuinessServiceTest {
 
 		TestDTO testDTO = new TestDTO(1L, "Test Name", BigInteger.ONE, Boolean.FALSE, BigDecimal.TEN);
 
-		when(testPort.get(any(Long.class))).thenReturn(testDTO);
+		when(testDAO.get(any(Long.class))).thenReturn(testDTO);
 
 		TestDTO fetchedTest = buinessService.get(id);
 
 		assertNotNull(fetchedTest);
-		verify(testPort, times(1)).get(id);
+		verify(testDAO, times(1)).get(id);
 	}
 
 	@Test
 	public void testDelete() {
 		Long id = 1l;
 
-		doNothing().when(testPort).delete(any(Long.class));
+		doNothing().when(testDAO).delete(any(Long.class));
 
 		buinessService.delete(id);
 
-		verify(testPort, times(1)).delete(id);
+		verify(testDAO, times(1)).delete(id);
 	}
 
 	@Test
@@ -108,12 +109,12 @@ public class BuinessServiceTest {
 		TestUpdate update = new TestUpdate("Updated Name", BigInteger.TEN, Boolean.TRUE, BigDecimal.ONE);
 		TestDTO updatedTestDTO = new TestDTO(1L, "Updated Name", BigInteger.TEN, Boolean.TRUE, BigDecimal.ONE);
 
-		when(testPort.update(any(Long.class), any(TestUpdate.class))).thenReturn(updatedTestDTO);
+		when(testDAO.update(any(Long.class), any(TestUpdate.class))).thenReturn(updatedTestDTO);
 
 		TestDTO updatedTest = buinessService.update(id, update);
 
 		assertNotNull(updatedTest);
-		verify(testPort, times(1)).update(id, update);
+		verify(testDAO, times(1)).update(id, update);
 	}
 
 }

@@ -36,7 +36,7 @@ public abstract class SimpleExcelWriter<T> implements ExcelSheetWriter {
 		this.sheetName = sheetName;
 	}
 
-	public abstract void write(T entity, int row);
+	public abstract void writeRow(T entity, int row);
 
 	@Override
 	public void write(Workbook workbook) {
@@ -68,7 +68,7 @@ public abstract class SimpleExcelWriter<T> implements ExcelSheetWriter {
 			if (Objects.isNull(line)) {
 				continue;
 			}
-			write(line, row);
+			writeRow(line, row);
 			row++;
 		}
 
@@ -149,7 +149,7 @@ public abstract class SimpleExcelWriter<T> implements ExcelSheetWriter {
 	public static <T> SimpleExcelWriter<T> empty(List<String> newHeader, String newSheetName) {
 		return new SimpleExcelWriter<T>(newHeader, Collections.emptyList(), newSheetName) {
 			@Override
-			public void write(T entity, int row) {
+			public void writeRow(T entity, int row) {
 				// empty writer
 			}
 

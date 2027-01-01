@@ -1,23 +1,19 @@
 package com.yatmk.test.adapter.input.rest.security;
 
+import com.yatmk.test.ports.domain.exception.ClientSideException;
 import java.io.IOException;
 import java.util.Objects;
-
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
-import com.yatmk.test.ports.domain.exception.ClientSideException;
-
-import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Component

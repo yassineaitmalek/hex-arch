@@ -9,7 +9,6 @@ import com.yatmk.test.ports.domain.exception.ServerSideException;
 import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.presentation.ApiDownloadInput;
 import com.yatmk.test.ports.input.rest.QrCodeController;
-
 import java.io.InputStream;
 import java.util.Objects;
 import java.util.UUID;
