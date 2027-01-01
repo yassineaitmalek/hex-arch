@@ -11,7 +11,6 @@ import static org.mockito.Mockito.when;
 import com.yatmk.test.ports.domain.test.TestCreation;
 import com.yatmk.test.ports.domain.test.TestDTO;
 import com.yatmk.test.ports.domain.test.TestUpdate;
-import com.yatmk.test.ports.infrastructure.TestBusinessService;
 import com.yatmk.test.ports.output.TestDAO;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -29,7 +28,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 public class TestBusinessServiceTest {
 
 	@InjectMocks
-	private TestBusinessService buinessService;
+	private TestBusinessServiceImpl buinessService;
 
 	@Mock
 	private TestDAO testDAO;

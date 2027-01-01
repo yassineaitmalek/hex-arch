@@ -3,10 +3,14 @@ package com.yatmk.test.common;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.SpringBootConfiguration;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-public class UtilityApplicationTests {
+@SpringBootConfiguration
+@EnableAutoConfiguration
+public class CommonApplicationTests {
 
 	@Test
 	void contextLoads() {
