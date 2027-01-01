@@ -34,7 +34,7 @@ public abstract class ComplexExcelWriter<T> implements ExcelSheetWriter {
 		this.sheetName = sheetName;
 	}
 
-	public abstract void writeRow(T entity);
+	public abstract void writeSheet(T entity);
 
 	@Override
 	public void write(Workbook workbook) {
@@ -43,7 +43,7 @@ public abstract class ComplexExcelWriter<T> implements ExcelSheetWriter {
 		Sheet sheet = workbook.createSheet(getSheetName());
 		this.sheet = sheet;
 		if (Objects.nonNull(entity)) {
-			writeRow(entity);
+			writeSheet(entity);
 		}
 		autoSize();
 	}
@@ -148,7 +148,7 @@ public abstract class ComplexExcelWriter<T> implements ExcelSheetWriter {
 	public static <T> ComplexExcelWriter<T> empty(String newSheetName) {
 		return new ComplexExcelWriter<T>(null, newSheetName) {
 			@Override
-			public void writeRow(T entity) {
+			public void writeSheet(T entity) {
 				// empty writer
 			}
 
