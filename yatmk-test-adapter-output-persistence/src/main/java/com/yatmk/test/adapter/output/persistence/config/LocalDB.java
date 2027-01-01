@@ -2,7 +2,7 @@ package com.yatmk.test.adapter.output.persistence.config;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
+import javax.persistence.EntityManagerFactory;
 import javax.sql.DataSource;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -95,9 +95,11 @@ public class LocalDB {
 	public PlatformTransactionManager getTransactionManager(
 			@Qualifier(EMF) LocalContainerEntityManagerFactoryBean entityManagerFactory) {
 		log.info("Loading DB {} TransactionManager", DB);
-		return Optional.ofNullable(entityManagerFactory).map(LocalContainerEntityManagerFactoryBean::getObject)
-				.map(JpaTransactionManager::new)
-				.orElseThrow(() -> new RuntimeException("Error initilizing transaction manager"));
+		EntityManagerFactory emf = entityManagerFactory.getObject();
+		if (emf == null) {
+			throw new IllegalStateException("EntityManagerFactory is null");
+		}
+		return new JpaTransactionManager(emf);
 	}
 
 }
