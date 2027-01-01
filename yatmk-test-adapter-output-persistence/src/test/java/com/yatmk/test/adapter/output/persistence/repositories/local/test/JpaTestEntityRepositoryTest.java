@@ -27,8 +27,7 @@ public class JpaTestEntityRepositoryTest {
 
 	@BeforeEach
 	public void before() {
-		TestEntity entity = new TestEntity("Test Name", BigInteger.ONE, Boolean.FALSE, BigDecimal.TEN);
-		entity.setId(1L);
+		TestEntity entity = new TestEntity(1L, "Test Name", BigInteger.ONE, Boolean.FALSE, BigDecimal.TEN);
 		entity.setCreatedBy("test");
 		entity.setLastModifiedBy("test");
 		jpaTestEntityRepository.save(entity);
@@ -39,7 +38,7 @@ public class JpaTestEntityRepositoryTest {
 		jpaTestEntityRepository.deleteAll();
 	}
 
-	private long getId() {
+	private Long getId() {
 		return jpaTestEntityRepository.findAll().stream().findAny().map(TestEntity::getId)
 				.orElseThrow(() -> new RuntimeException("No id found"));
 	}
@@ -54,12 +53,13 @@ public class JpaTestEntityRepositoryTest {
 	@Test
 	public void testFindById() {
 		Long id = getId();
-		Optional<TestEntity> entity = jpaTestEntityRepository.findById(id);
-		Assertions.assertTrue(entity.isPresent());
-		Assertions.assertNotNull(entity.get().getAttr1());
-		Assertions.assertNotNull(entity.get().getAttr2());
-		Assertions.assertNotNull(entity.get().getAttr3());
-		Assertions.assertNotNull(entity.get().getAttr4());
+		Optional<TestEntity> entityOpt = jpaTestEntityRepository.findById(id);
+		Assertions.assertTrue(entityOpt.isPresent());
+		TestEntity entity = entityOpt.get();
+		Assertions.assertNotNull(entity.getAttr1());
+		Assertions.assertNotNull(entity.getAttr2());
+		Assertions.assertNotNull(entity.getAttr3());
+		Assertions.assertNotNull(entity.getAttr4());
 	}
 
 	@Test
@@ -68,9 +68,9 @@ public class JpaTestEntityRepositoryTest {
 
 		jpaTestEntityRepository.deleteById(id);
 
-		Optional<TestEntity> entity = jpaTestEntityRepository.findById(id);
+		Optional<TestEntity> entityOpt = jpaTestEntityRepository.findById(id);
 
-		Assertions.assertFalse(entity.isPresent());
+		Assertions.assertFalse(entityOpt.isPresent());
 	}
 
 }

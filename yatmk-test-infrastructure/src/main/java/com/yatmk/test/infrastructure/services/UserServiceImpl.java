@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.keycloak.KeycloakSecurityContext;
+import org.keycloak.representations.AccessToken;
+import org.keycloak.representations.AccessToken.Access;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,7 +18,9 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public String getCurrentUserId() {
 		try {
-			return keycloakSecurityContext.getToken().getSubject();
+			AccessToken token = keycloakSecurityContext.getToken();
+			String userId = token.getSubject();
+			return userId;
 		} catch (Exception e) {
 			return "anonymous";
 		}
@@ -26,7 +30,10 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public Set<String> getCurrentUserRoles() {
 		try {
-			return keycloakSecurityContext.getToken().getRealmAccess().getRoles();
+			AccessToken token = keycloakSecurityContext.getToken();
+			Access realmAccess = token.getRealmAccess();
+			Set<String> roles = realmAccess.getRoles();
+			return roles;
 		} catch (Exception e) {
 			return new HashSet<>();
 		}
