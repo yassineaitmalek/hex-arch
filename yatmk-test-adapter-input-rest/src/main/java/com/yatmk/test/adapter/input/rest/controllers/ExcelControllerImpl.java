@@ -8,7 +8,6 @@ import com.yatmk.test.common.excel.components.writer.ExcelSheetExporter;
 import com.yatmk.test.common.excel.components.writer.SimpleExcelWriter;
 import com.yatmk.test.ports.domain.dto.FileInput;
 import com.yatmk.test.ports.domain.exception.ServerSideException;
-import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.presentation.ApiDownloadInput;
 import com.yatmk.test.ports.domain.test.TestDTO;
 import com.yatmk.test.ports.input.rest.ExcelController;
@@ -38,8 +37,7 @@ public class ExcelControllerImpl implements ExcelController, AbstractResponseCon
 	}
 
 	@Override
-	public ResponseEntity<ApiDataResponse<Object>> importSimpleXLSX(
-			@ParameterObject @ModelAttribute FileInput fileDTO) {
+	public ResponseEntity<Object> importSimpleXLSX(@ParameterObject @ModelAttribute FileInput fileDTO) {
 		try (InputStream in = fileDTO.getFile().getInputStream()) {
 			Object result = excelService.readExcel(in, ExcelType.XLSX, true);
 			return ok(result);

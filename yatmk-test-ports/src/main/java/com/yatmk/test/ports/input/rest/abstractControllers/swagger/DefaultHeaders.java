@@ -11,7 +11,10 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.METHOD})
 @Parameters({
-		@Parameter(name = "X-Correlation-Id", description = "Correlation ID", required = true, example = "<UUID>", in = ParameterIn.HEADER),
-		@Parameter(name = "originalApp", description = "Original App", required = true, example = "originalApp", in = ParameterIn.HEADER),})
+		@Parameter(name = DefaultHeaders.REQUEST_ID_HEADER, description = "Correlation ID", required = true, example = "<UUID>", in = ParameterIn.HEADER),
+		@Parameter(name = DefaultHeaders.ORIGINAL_APP_HEADER, description = "Original App", required = true, example = "originalApp", in = ParameterIn.HEADER),})
 public @interface DefaultHeaders {
+
+	public static final String REQUEST_ID_HEADER = "X-Correlation-Id";
+	public static final String ORIGINAL_APP_HEADER = "X-Original-App";
 }

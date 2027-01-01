@@ -6,7 +6,6 @@ import com.yatmk.test.common.qrcode.QrCodeEncoder;
 import com.yatmk.test.ports.domain.dto.FileInput;
 import com.yatmk.test.ports.domain.dto.QrInput;
 import com.yatmk.test.ports.domain.exception.ServerSideException;
-import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.presentation.ApiDownloadInput;
 import com.yatmk.test.ports.input.rest.QrCodeController;
 import java.io.InputStream;
@@ -27,7 +26,7 @@ public class QrCodeControllerImpl implements QrCodeController, AbstractResponseC
 
 	private final QrCodeDecoder qrCodeDecoder;
 
-	public ResponseEntity<ApiDataResponse<String>> decode(FileInput input) {
+	public ResponseEntity<String> decode(FileInput input) {
 
 		Objects.requireNonNull(input);
 		Objects.requireNonNull(input.getFile(), "file must not be null");

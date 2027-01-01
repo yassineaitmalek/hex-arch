@@ -1,6 +1,5 @@
 package com.yatmk.test.ports.input.rest;
 
-import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.test.TestCreation;
 import com.yatmk.test.ports.domain.test.TestDTO;
 import com.yatmk.test.ports.domain.test.TestUpdate;
@@ -35,19 +34,19 @@ public interface TestController {
 	@CommonErrors
 	@ApiResponse(responseCode = "201", description = "Test created successfully", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
 	@PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<ApiDataResponse<TestDTO>> createTest(@RequestBody TestCreation creation);
+	public ResponseEntity<TestDTO> createTest(@RequestBody TestCreation creation);
 
 	@Operation(summary = "Get test audit by ID")
 	@CommonErrors
 	@ApiResponse(responseCode = "200", description = "Test audit retrieved successfully", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
 	@GetMapping(value = PATH_FRAGMENT + "/audit", produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<ApiDataResponse<List<TestDTO>>> getAudit(@PathVariable Long id);
+	public ResponseEntity<List<TestDTO>> getAudit(@PathVariable Long id);
 
 	@Operation(summary = "Get test by ID")
 	@CommonErrors
 	@ApiResponse(responseCode = "200", description = "Test retrieved successfully", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
 	@GetMapping(value = PATH_FRAGMENT, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<ApiDataResponse<TestDTO>> get(@PathVariable Long id);
+	public ResponseEntity<TestDTO> get(@PathVariable Long id);
 
 	@Operation(summary = "Delete test by ID")
 	@CommonErrors
@@ -59,6 +58,6 @@ public interface TestController {
 	@CommonErrors
 	@ApiResponse(responseCode = "200", description = "Test updated successfully", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
 	@PatchMapping(value = PATH_FRAGMENT, consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<ApiDataResponse<TestDTO>> update(@PathVariable Long id, @RequestBody TestUpdate update);
+	public ResponseEntity<TestDTO> update(@PathVariable Long id, @RequestBody TestUpdate update);
 
 }

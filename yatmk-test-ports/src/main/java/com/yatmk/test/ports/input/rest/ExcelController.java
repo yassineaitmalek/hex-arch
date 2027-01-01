@@ -1,7 +1,6 @@
 package com.yatmk.test.ports.input.rest;
 
 import com.yatmk.test.ports.domain.dto.FileInput;
-import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -28,6 +27,6 @@ public interface ExcelController {
 	@ApiResponse(responseCode = "200", description = "excel file imported successfully", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
 	@PutMapping(value = "/import", consumes = {
 			MediaType.MULTIPART_FORM_DATA_VALUE}, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<ApiDataResponse<Object>> importSimpleXLSX(@ParameterObject @ModelAttribute FileInput fileDTO);
+	public ResponseEntity<Object> importSimpleXLSX(@ParameterObject @ModelAttribute FileInput fileDTO);
 
 }

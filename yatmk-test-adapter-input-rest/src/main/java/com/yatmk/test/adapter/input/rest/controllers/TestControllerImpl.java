@@ -1,7 +1,6 @@
 package com.yatmk.test.adapter.input.rest.controllers;
 
 import com.yatmk.test.adapter.input.rest.config.AbstractResponseController;
-import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.test.TestCreation;
 import com.yatmk.test.ports.domain.test.TestDTO;
 import com.yatmk.test.ports.domain.test.TestUpdate;
@@ -22,18 +21,18 @@ public class TestControllerImpl implements TestController, AbstractResponseContr
 	private final TestBusinessService testBusinessService;
 
 	@Override
-	public ResponseEntity<ApiDataResponse<TestDTO>> createTest(TestCreation creation) {
+	public ResponseEntity<TestDTO> createTest(TestCreation creation) {
 
 		return create(testBusinessService.create(creation));
 	}
 
 	@Override
-	public ResponseEntity<ApiDataResponse<List<TestDTO>>> getAudit(Long id) {
+	public ResponseEntity<List<TestDTO>> getAudit(Long id) {
 		return ok(testBusinessService.getAudit(id));
 	}
 
 	@Override
-	public ResponseEntity<ApiDataResponse<TestDTO>> get(Long id) {
+	public ResponseEntity<TestDTO> get(Long id) {
 		return ok(testBusinessService.get(id));
 	}
 
@@ -44,7 +43,7 @@ public class TestControllerImpl implements TestController, AbstractResponseContr
 	}
 
 	@Override
-	public ResponseEntity<ApiDataResponse<TestDTO>> update(Long id, TestUpdate update) {
+	public ResponseEntity<TestDTO> update(Long id, TestUpdate update) {
 		return ok(testBusinessService.update(id, update));
 	}
 

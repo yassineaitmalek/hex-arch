@@ -2,7 +2,6 @@ package com.yatmk.test.ports.input.rest;
 
 import com.yatmk.test.ports.domain.dto.FileInput;
 import com.yatmk.test.ports.domain.dto.QrInput;
-import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -27,7 +26,7 @@ public interface QrCodeController {
 	@ApiResponse(responseCode = "200", description = "QR Code decoded successfully", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
 	@PutMapping(value = "/decode", consumes = {
 			MediaType.MULTIPART_FORM_DATA_VALUE}, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<ApiDataResponse<String>> decode(@ParameterObject @ModelAttribute FileInput input);
+	public ResponseEntity<String> decode(@ParameterObject @ModelAttribute FileInput input);
 
 	@ApiResponse(responseCode = "200", description = "OK", content = @Content(mediaType = "application/octet-stream", schema = @Schema(type = "string", format = "binary")))
 	@PostMapping(value = "/encode", produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)

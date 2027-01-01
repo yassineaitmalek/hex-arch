@@ -1,17 +1,20 @@
 package com.yatmk.test.adapter.input.rest.config;
 
-import com.yatmk.test.ports.domain.exception.ClientSideException;
 import com.yatmk.test.ports.domain.presentation.ApiExceptionResponse;
+import com.yatmk.test.ports.input.rest.abstractControllers.swagger.DefaultHeaders;
+import java.util.Objects;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.WebRequest;
 
 public interface AbstractErrorController {
 
 	public default String getCorrelationId(WebRequest request) {
-		String correlationId = request.getHeader("X-Correlation-ID");
-		if (correlationId == null || correlationId.isEmpty()) {
-			throw new ClientSideException("Missing required header: X-Correlation-ID");
+		String correlationId = request.getHeader(DefaultHeaders.REQUEST_ID_HEADER);
+		if (Objects.isNull(correlationId)) {
+			correlationId = (String) request.getAttribute(DefaultHeaders.REQUEST_ID_HEADER,
+					RequestAttributes.SCOPE_REQUEST);
 		}
 		return correlationId;
 	}

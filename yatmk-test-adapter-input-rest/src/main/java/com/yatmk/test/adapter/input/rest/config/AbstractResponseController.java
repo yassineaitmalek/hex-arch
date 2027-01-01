@@ -1,22 +1,19 @@
 package com.yatmk.test.adapter.input.rest.config;
 
-import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.domain.presentation.ApiDownloadInput;
 import com.yatmk.test.ports.domain.presentation.ApiPartialInput;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 public interface AbstractResponseController {
-	public default <T> ResponseEntity<ApiDataResponse<T>> ok(T data) {
-		HttpStatus status = HttpStatus.OK;
-		return ResponseEntity.status(status).body(
-				ApiDataResponse.<T>builder().data(data).httpStatus(status.value()).status(status.toString()).build());
+	public default <T> ResponseEntity<T> ok(T data) {
+
+		return ResponseEntity.status(HttpStatus.OK).body(data);
 	}
 
-	public default <T> ResponseEntity<ApiDataResponse<T>> create(T data) {
-		HttpStatus status = HttpStatus.CREATED;
-		return ResponseEntity.status(status).body(
-				ApiDataResponse.<T>builder().data(data).httpStatus(status.value()).status(status.toString()).build());
+	public default <T> ResponseEntity<T> create(T data) {
+
+		return ResponseEntity.status(HttpStatus.CREATED).body(data);
 	}
 
 	public default ResponseEntity<Void> noContent() {
@@ -24,11 +21,8 @@ public interface AbstractResponseController {
 		return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 	}
 
-	public default <T> ResponseEntity<ApiDataResponse<T>> async(T data) {
-
-		HttpStatus status = HttpStatus.ACCEPTED;
-		return ResponseEntity.status(status).body(
-				ApiDataResponse.<T>builder().data(data).httpStatus(status.value()).status(status.toString()).build());
+	public default <T> ResponseEntity<T> async(T data) {
+		return ResponseEntity.status(HttpStatus.ACCEPTED).body(data);
 	}
 
 	public default ResponseEntity<byte[]> download(ApiDownloadInput apiDownloadInput) {

@@ -1,7 +1,6 @@
 package com.yatmk.test.ports.input.rest;
 
 import com.yatmk.test.ports.domain.dto.VersionDTO;
-import com.yatmk.test.ports.domain.presentation.ApiDataResponse;
 import com.yatmk.test.ports.input.rest.abstractControllers.swagger.CommonErrors;
 import com.yatmk.test.ports.input.rest.abstractControllers.swagger.DefaultHeaders;
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,6 +23,6 @@ public interface VersionController {
 	@CommonErrors
 	@ApiResponse(responseCode = "200", description = "Version retrieved successfully", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE))
 	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<ApiDataResponse<VersionDTO>> getVersion();
+	public ResponseEntity<VersionDTO> getVersion();
 
 }

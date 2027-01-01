@@ -4,6 +4,8 @@ import com.yatmk.test.ports.domain.dto.MailInput;
 import com.yatmk.test.ports.domain.events.Mail;
 import com.yatmk.test.ports.domain.events.Mail.MailFile;
 import com.yatmk.test.ports.domain.exception.ServerSideException;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.Collections;
 import java.util.List;
@@ -21,7 +23,7 @@ public interface MailMapper {
 
 	// 1. Main entry point: Maps simple fields automatically
 	@Mapping(target = "attachments", source = "attachments")
-	public abstract Mail toDomain(MailInput mailInput);
+	public Mail toDomain(MailInput mailInput);
 
 	// 2. Collection mapping: MapStruct calls this for the 'attachments' list
 	default List<MailFile> mapAttachments(List<MultipartFile> files) {
@@ -33,8 +35,8 @@ public interface MailMapper {
 	default MailFile fileToMailFile(MultipartFile file) {
 		try (InputStream inputStream = file.getInputStream()) {
 			return MailFile.builder().fileName(file.getOriginalFilename()).contentType(file.getContentType())
-					.inputStream(inputStream).fileSize(file.getSize()).build();
-		} catch (Exception e) {
+					.inputStream(new ByteArrayInputStream(inputStream.readAllBytes())).fileSize(file.getSize()).build();
+		} catch (IOException e) {
 			throw new ServerSideException("Error processing file: " + file.getOriginalFilename(), e);
 		}
 	}

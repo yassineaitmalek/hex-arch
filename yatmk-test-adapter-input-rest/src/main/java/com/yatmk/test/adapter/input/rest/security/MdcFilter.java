@@ -1,6 +1,6 @@
 package com.yatmk.test.adapter.input.rest.security;
 
-import com.yatmk.test.ports.domain.exception.ClientSideException;
+import com.yatmk.test.ports.input.rest.abstractControllers.swagger.DefaultHeaders;
 import java.io.IOException;
 import java.util.Objects;
 import javax.servlet.FilterChain;
@@ -20,8 +20,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class MdcFilter extends OncePerRequestFilter {
 
-	public static final String REQUEST_ID_HEADER = "X-Correlation-Id";
-
 	public static final String REQUEST_ID_MDC_KEY = "requestId";
 
 	public static final String REQUEST_PATH_MDC_KEY = "path";
@@ -36,11 +34,12 @@ public class MdcFilter extends OncePerRequestFilter {
 		String requestId = getRequestId(request);
 
 		try {
+
 			MDC.put(REQUEST_ID_MDC_KEY, requestId);
 			MDC.put(REQUEST_METHOD_MDC_KEY, request.getMethod());
 			MDC.put(REQUEST_PATH_MDC_KEY, request.getRequestURI());
 
-			response.setHeader(REQUEST_ID_HEADER, requestId);
+			response.setHeader(DefaultHeaders.REQUEST_ID_HEADER, requestId);
 
 			filterChain.doFilter(request, response);
 
@@ -53,9 +52,10 @@ public class MdcFilter extends OncePerRequestFilter {
 	}
 
 	private String getRequestId(HttpServletRequest request) {
-		String requestId = request.getHeader(REQUEST_ID_HEADER);
+		String requestId = request.getHeader(DefaultHeaders.REQUEST_ID_HEADER);
 		if (Objects.isNull(requestId) || requestId.isBlank()) {
-			throw new ClientSideException("Missing required header: " + REQUEST_ID_HEADER);
+			requestId = java.util.UUID.randomUUID().toString();
+			request.setAttribute(DefaultHeaders.REQUEST_ID_HEADER, requestId);
 		}
 		return requestId;
 	}
